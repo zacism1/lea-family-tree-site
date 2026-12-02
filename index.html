@@ -1,20 +1,28 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffaf0"><meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zac Tree"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Home - The Zac Family Tree</title>
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark">&#10086;</span> The Zac Family Tree</a>
-<nav><a href="index.html" class="on">Home</a><a href="tree.html">Family tree</a><a href="people.html">People</a><a href="surnames.html">Surnames</a><a href="places.html">Places & map</a><a href="about.html">About</a></nav>
-<form class="sbox" action="index.html" onsubmit="return false"><input id="q" type="search" placeholder="Search names, places, years&hellip;" autocomplete="off" aria-label="Search"><div id="results" class="results" hidden></div></form>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav"><a href="index.html" class="on" aria-current="page">Home</a><a href="tree.html">Family tree</a><a href="people.html">People</a><a href="surnames.html">Surnames</a><a href="places.html">Places & map</a><a href="search.html">Search</a><a href="about.html">About</a></nav>
+<form class="sbox" action="search.html" method="get" role="search"><input id="q" name="q" type="search" placeholder="Search names, places, years&hellip;" autocomplete="off" enterkeyhint="search" aria-label="Search"><div id="results" class="results" hidden></div></form>
 </div></header>
-<main class="wrap"><section class="hero"><p class="eyebrow">Family history</p><h1>The Zac Family Tree</h1>
+<main id="main" class="wrap"><section class="hero"><p class="eyebrow">Family history</p><h1>The Zac Family Tree</h1>
 <p class="lead">Tracing the Lea, Goldsworthy and Millar families, and the families they married into, as far back as the records allow. Every fact on this site carries a source and a confidence label.</p>
 <p><a class="btn primary" href="tree.html">Explore the tree</a> <a class="btn" href="people.html">Browse people</a> <a class="btn" href="surnames.html">Surnames</a></p></section>
-<section class="stats"><div><b>177</b><span>people published</span></div><div><b>310</b><span>sourced events</span></div><div><b>13</b><span>confirmed from primary records</span></div><div><b>113</b><span>sources</span></div></section>
+<section class="stats"><div><b>183</b><span>people published</span></div><div><b>312</b><span>sourced events</span></div><div><b>13</b><span>confirmed from primary records</span></div><div><b>118</b><span>sources</span></div></section>
 <p class="muted">Research is ongoing. Living people appear by name and family connection only (plus town and state of birth where the family has shared it). Unverified leads are kept off this site until they are corroborated.</p></main>
-<footer class="foot"><div class="wrap">Built 02 December 2026 from research data &middot; living people are shown by name, relationship and (where shared) birth town only &middot; confidence labels: <span class="badge c-confirmed">confirmed</span> <span class="badge c-probable">probable</span> <span class="badge c-lead">unverified lead</span></div></footer>
+<footer class="foot"><div class="wrap">Built 02 December 2026 from research data &middot; living people are shown by name, relationship and (where shared) birth town only &middot; confidence labels: <span class="badge c-confirmed">confirmed</span> <span class="badge c-probable">probable</span> <span class="badge c-lead">unverified lead</span> &middot; <a href="surnames.html">Surnames</a> &middot; <a href="about.html">About</a></div></footer>
+<nav class="tabbar no-print" aria-label="Main"><a href="index.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="tree.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M5 21v-6h14v6M12 9v6M5 15V9h14v6"/></svg><span>Tree</span></a><a href="people.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>People</span></a><a href="places.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Places</span></a><a href="search.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg><span>Search</span></a></nav>
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
 <script src="assets/app.js"></script>
