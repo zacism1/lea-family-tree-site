@@ -241,7 +241,7 @@ function bind(){
   fb('fzin',function(){setScale(scale*1.25)});fb('fzout',function(){setScale(scale/1.25)});fb('ffit',function(){setScale(fitScale())});
   fb('fsnap',function(){snapTo(readHash().id||window.TREE_ROOT,true)});fb('fprev',function(){stepCol(-1)});fb('fnext',function(){stepCol(1)});
   ['who','mode','gens'].forEach(function(i){document.getElementById(i).addEventListener('change',function(){go(document.getElementById('who').value)})});
-  window.addEventListener('hashchange',function(){collapsed={};redraw(false)});
+  window.addEventListener('hashchange',function(){if(location.hash&&!/(^|[#&])id=/.test(location.hash))return;collapsed={};redraw(false)});
   var b=function(id,f){var e=document.getElementById(id);if(e)e.addEventListener('click',f)};
   b('zin',function(){setScale(scale*1.2)});b('zout',function(){setScale(scale/1.2)});
   b('zfit',function(){setScale(fitScale())});b('z100',function(){setScale(1)});
