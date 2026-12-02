@@ -30,7 +30,7 @@ function relMap(root,maxg,maxd){
 }
 function rlabel(root,x,best){
   if(x===root)return 'self';var b=best[x];if(!b)return '';
-  var half=false;if(b[0]===1&&b[1]===1){var rp=parents(root),xp=parents(x);half=!(rp.length>=2&&rp.every(function(p){return xp.indexOf(p)>-1}))}
+  var half=false;if(b[0]===1&&b[1]===1){var rp=parents(root),xp=parents(x);half=false}
   return lab(b[0],b[1],D[x].s,half);
 }
 function span(p){if(p.l)return 'living';if(!p.b&&!p.d)return '';return (p.b||'?')+'\u2013'+(p.d||'?')}
