@@ -32,7 +32,7 @@ function drawNode(L,id,x,y,o){
   L.pos[id]=L.pos[id]||{x:x,y:y};
   if(!coarse()){var op=el('g',{class:'open'},g);el('rect',{x:W-64,y:24,width:60,height:17,fill:'transparent'},op);txt(op,W-60,36,'Open \u2197');
   op.addEventListener('click',function(e){e.stopPropagation();location.href='people/'+id+'.html'});}
-  var act=function(){if(coarse())sheet(id);else go(id)};
+  var act=function(){if(coarse())sheet(id);else{go(id);sheet(id)}};
   g.addEventListener('click',act);
   g.addEventListener('keydown',function(e){if(e.key==='Enter')act()});
   var ti=el('title',{},g);ti.textContent=p.n+(span(p)?' ('+span(p)+')':'')+'\n'+(p.bpf?'Born: '+p.bpf:'Birth place unknown')+'\nClick to centre the tree on this person.';
@@ -223,6 +223,7 @@ function sheet(id){
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var par=[p.f,p.m].filter(Boolean).map(function(x){return esc(D[x].n.replace(/\s*\(born[^)]*\)/,''))}).join(' & ');
   h.innerHTML='<h3>'+esc(nm.main)+'</h3><p class="muted">'+esc([sp,nm.born?'n\u00e9e '+nm.born:''].filter(Boolean).join(' \u00b7 '))+'</p><p>'+esc(bp)+'</p>'+(par?'<p class="muted small">Parents: '+par+'</p>':'')+
+   (p.st?'<div class="sheetstory"><span class="badge '+({confirmed:'c-confirmed',probable:'c-probable'}[p.stc]||'c-lead')+'">'+esc(p.stc||'story')+'</span>'+esc(p.st)+'<br><a href="people/'+id+'.html#story">Read more</a></div>':'')+
    '<div class="sheetbtns"><a class="btn primary" href="people/'+id+'.html">Open page</a><button class="btn" data-a="go">Centre here</button><button class="btn" data-a="anc">Ancestors</button><button class="btn" data-a="desc">Descendants</button></div>';
   [].forEach.call(h.querySelectorAll('button'),function(b){b.addEventListener('click',function(){
     var a=b.getAttribute('data-a');sheetEl.hidden=true;
