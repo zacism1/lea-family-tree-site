@@ -24,8 +24,8 @@ function drawNode(L,id,x,y,o){
   el('rect',{class:'card',width:W,height:H,rx:8},g);
   if(o.color)el('rect',{class:'stripe',x:1.5,y:7,width:4,height:H-14,rx:2,fill:o.color},g);
   txt(g,14,20,clip(np.main,30),'nm');
-  var sub=[span(p)];if(np.born)sub.push('n\u00e9e '+np.born);
-  txt(g,14,36,clip(sub.filter(Boolean).join(' \u00b7 '),26),'sub');
+  var sub=[span(p)];if(np.born)sub.push('n\u00e9e '+np.born);if(p.th)sub.push(p.th);
+  txt(g,14,36,clip(sub.filter(Boolean).join(' \u00b7 '),p.th?34:26),'sub');
   var bpTxt=p.bp?('b. '+clip(p.bp,32)):'birth place unknown';
   if(p.bp){el('circle',{cx:18,cy:52,r:3.2,fill:BC[p.bc]||BC.l},g);txt(g,26,56,bpTxt,'bp')}
   else txt(g,14,56,bpTxt,'bp none');
@@ -35,7 +35,7 @@ function drawNode(L,id,x,y,o){
   var act=function(){if(coarse())sheet(id);else{go(id);sheet(id)}};
   g.addEventListener('click',act);
   g.addEventListener('keydown',function(e){if(e.key==='Enter')act()});
-  var ti=el('title',{},g);ti.textContent=p.n+(span(p)?' ('+span(p)+')':'')+'\n'+(p.bpf?'Born: '+p.bpf:'Birth place unknown')+'\nClick to centre the tree on this person.';
+  var ti=el('title',{},g);ti.textContent=p.n+(span(p)?' ('+span(p)+')':'')+'\n'+(p.bpf?'Born: '+p.bpf+(p.bpt?' \u00b7 '+p.bpt:''):'Birth place unknown')+'\nClick to centre the tree on this person.';
   g.setAttribute('aria-label',ti.textContent.split('\n')[0]);
 }
 function ghost(L,x,cy,label){
@@ -218,11 +218,11 @@ function stepCol(dir){box.scrollBy({left:dir*(W+GAPX)*scale,behavior:'smooth'})}
 var sheetEl=document.getElementById('sheet');
 function sheet(id){
   if(!sheetEl)return;var p=D[id];
-  var sp=span(p),bp=p.bpf?'Born: '+p.bpf:'Birth place unknown';
+  var sp=span(p),bp=p.bpf?'Born: '+p.bpf+(p.bpt?' \u00b7 '+p.bpt:''):'Birth place unknown';
   var h=document.getElementById('sheetbody'),nm=nameParts(p);
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var par=[p.f,p.m].filter(Boolean).map(function(x){return esc(D[x].n.replace(/\s*\(born[^)]*\)/,''))}).join(' & ');
-  h.innerHTML='<h3>'+esc(nm.main)+'</h3><p class="muted">'+esc([sp,nm.born?'n\u00e9e '+nm.born:''].filter(Boolean).join(' \u00b7 '))+'</p><p>'+esc(bp)+'</p>'+(par?'<p class="muted small">Parents: '+par+'</p>':'')+
+  h.innerHTML='<h3>'+esc(nm.main)+'</h3>'+(p.th?'<p class="th" lang="th">'+esc(p.th)+'</p>':'')+'<p class="muted">'+esc([sp,nm.born?'n\u00e9e '+nm.born:''].filter(Boolean).join(' \u00b7 '))+'</p><p>'+esc(bp)+'</p>'+(par?'<p class="muted small">Parents: '+par+'</p>':'')+
    (p.st?'<div class="sheetstory"><span class="badge '+({confirmed:'c-confirmed',probable:'c-probable'}[p.stc]||'c-lead')+'">'+esc(p.stc||'story')+'</span>'+esc(p.st)+'<br><a href="people/'+id+'.html#story">Read more</a></div>':'')+
    '<div class="sheetbtns"><a class="btn primary" href="people/'+id+'.html">Open page</a><button class="btn" data-a="go">Centre here</button><button class="btn" data-a="anc">Ancestors</button><button class="btn" data-a="desc">Descendants</button></div>';
   [].forEach.call(h.querySelectorAll('button'),function(b){b.addEventListener('click',function(){

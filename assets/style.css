@@ -1,5 +1,5 @@
 :root{--bg:#f7f0e3;--paper:#fffaf0;--ink:#3a2e27;--muted:#7d6e62;--line:#e0d2ba;--terra:#a4492a;--olive:#66742f;--ochre:#c58f2c;--sand:#ebdfc8;--clay:#7a4a32;
---serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif}
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi","Tahoma","Ayuthaya",serif;--sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi","Tahoma","Ayuthaya",sans-serif}
 *{box-sizing:border-box}html{font-size:17px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.6}
 a{color:var(--terra);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{color:var(--clay)}
@@ -220,3 +220,5 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 /* desktop: card is a floating panel, not a modal */
 @media(min-width:981px){.sheet:not([hidden]){background:transparent;pointer-events:none;justify-content:flex-end;align-items:flex-end}.sheetbox{pointer-events:auto;width:24rem;max-width:calc(100vw - 2rem);margin:0 1.2rem 1.2rem 0;border-radius:14px;border:1px solid var(--line)}.sheetbtns{grid-template-columns:repeat(3,1fr)}}
 @media print{.clipimg img{max-height:none}.unprovenbox{break-inside:avoid}}
+
+.th,:lang(th){font-family:"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi","Tahoma","Ayuthaya",var(--sans);font-style:normal}.thname{font-size:1.15rem;color:var(--muted);margin:-.4rem 0 .5rem}.startchip .th{display:block;font-size:.78em;opacity:.85}.node .th{font-family:"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi","Tahoma","Ayuthaya",sans-serif}
