@@ -91,6 +91,15 @@ function frame(cols,rows,desc){
   L.links=el('g',{},svg);L.nodes=el('g',{},svg);return L;
 }
 
+function sibLine(L,id,x,cy){
+  var p=D[id],seen={},sib=[];
+  [p.f,p.m].forEach(function(q){if(q&&D[q])D[q].c.forEach(function(c){if(c!==id&&!seen[c]&&D[c]){seen[c]=1;sib.push(c)}})});
+  if(!sib.length)return;
+  var names=sib.map(function(s){return D[s].n.replace(/\s*\(born[^)]*\)/,'').split(' ')[0]}).join(', ');
+  var t=txt(L.nodes,x+14,cy+H/2+13,'\u21c4 siblings: '+clip(names,30),'spouse sibline');
+  t.addEventListener('click',function(){location.hash='id='+id+'&mode=fam&reach=3'});
+  var ti=el('title',{},t);ti.textContent='Open the Extended family view';
+}
 function pedigree(root,gens){
   function rows(id,g){var p=D[id];if(g>=gens-1||collapsed[id]||(!p.f&&!p.m))return 1;return (p.f?rows(p.f,g+1):1)+(p.m?rows(p.m,g+1):1)}
   var total=rows(root,0),L=frame(gens,total,false),slot=0;
@@ -100,6 +109,7 @@ function pedigree(root,gens){
     if(g>=gens-1||collapsed[id]||!expandable){
       cy=top+slot*ROWH+ROWH/2;slot++;
       drawNode(L,id,x,cy-H/2,{root:g===0,color:g===0?'#a4492a':SIDE[side]});
+      if(g===0)sibLine(L,id,x,cy);
       if(!expandable&&g<gens-1){ghost(L,PAD+(g+1)*(W+GAPX),cy,'parents not yet identified');bracket(L,x,cy,[cy],g===0?'#a4492a':SIDE[side],1)}
       if(expandable&&g>=gens-1)more(L,id,x,cy,ancCount(id),'earlier');
       else if(expandable)toggle(L,id,x+W,cy,'closed',ancCount(id),SIDE[side]);
@@ -115,6 +125,7 @@ function pedigree(root,gens){
     cy=(ys[0]+ys[ys.length-1])/2;
     bracket(L,x,cy,ys,g===0?'#a4492a':SIDE[side],1);
     drawNode(L,id,x,cy-H/2,{root:g===0,color:g===0?'#a4492a':SIDE[side]});
+    if(g===0)sibLine(L,id,x,cy);
     if(g>0)toggle(L,id,x+W,cy,'open',0,SIDE[side]);
     L.rootY=g===0?cy:L.rootY;
     return cy;
@@ -162,7 +173,7 @@ function descendants(root,gens){
 
 // ---------- state, zoom, pan ----------
 function readHash(){var h={};location.hash.replace(/^#/,'').split('&').forEach(function(kv){var a=kv.split('=');if(a[0])h[a[0]]=decodeURIComponent(a[1]||'')});return h}
-function go(id){var m=document.getElementById('mode').value,g=document.getElementById('gens').value;collapsed={};location.hash='id='+id+'&mode='+m+'&gens='+g}
+function go(id){var m=document.getElementById('mode').value,g=document.getElementById('gens').value;collapsed={};location.hash='id='+id+'&mode='+m+'&gens='+g+(m==='fam'?'&reach='+(readHash().reach||3):'')}
 function applyScale(){if(!cur)return;cur.svg.setAttribute('width',Math.round(cur.w*scale));cur.svg.setAttribute('height',Math.round(cur.h*scale));var z=document.getElementById('zoomval');if(z)z.textContent=Math.round(scale*100)+'%'}
 function setScale(s,cx,cy){
   s=Math.max(.25,Math.min(2,s));if(!cur||s===scale)return;
@@ -175,6 +186,13 @@ function redraw(keep){
   var h=readHash(),id=(h.id&&D[h.id])?h.id:window.TREE_ROOT,mode=h.mode||'anc';
   var gens=parseInt(h.gens||(window.innerWidth<700?3:document.getElementById('gens').value),10);
   document.getElementById('who').value=id;document.getElementById('mode').value=mode;document.getElementById('gens').value=String(gens);
+  var fv=document.getElementById('famview'),ts=document.getElementById('treeshell');
+  document.body.classList.toggle('fam-mode',mode==='fam');
+  if(mode==='fam'){
+    if(ts)ts.hidden=true;if(fv){fv.hidden=false;if(window.renderFamily)window.renderFamily(fv,id,parseInt(h.reach||'3',10))}
+    syncSeg(mode,gens);if(!keep)window.scrollTo(0,0);return;
+  }
+  if(fv)fv.hidden=true;if(ts)ts.hidden=false;
   var sl=box.scrollLeft,st=box.scrollTop;
   box.innerHTML='';
   if(!id){box.innerHTML='<p class="muted" style="padding:1rem">No people published yet.</p>';return}
