@@ -187,3 +187,9 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .extfold h3{font-family:var(--sans);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--olive);margin:.9rem 0 .2rem}
 @media(max-width:980px){.fcard{padding:.55rem .6rem}.fkids{padding-left:.7rem}.fcard.big .fname{font-size:1.25rem}}
 .sibline{cursor:pointer;fill:var(--clay);text-decoration:underline}
+.starts{display:flex;align-items:stretch;gap:.5rem;margin:.2rem 0 .7rem;font-family:var(--sans)}
+.startlab{display:flex;align-items:center;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--olive);padding-right:.2rem;white-space:nowrap}
+.startchip{flex:1 1 0;min-width:0;font:inherit;font-size:.9rem;line-height:1.2;padding:.55rem .6rem;min-height:2.9rem;border:1px solid var(--clay);border-radius:14px;background:transparent;color:var(--clay);cursor:pointer;text-align:center}
+.startchip:hover{background:var(--sand)}.startchip.on{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:700}
+@media(max-width:980px){.starts{flex-wrap:wrap}.startlab{flex:1 1 100%;padding:0}.startchip{font-size:.85rem;padding:.5rem .35rem}}
+@media(max-width:980px){.controls label:first-child{display:none}.fvfind{margin-bottom:.5rem}.treewrap{height:calc(100vh - 360px);height:calc(100dvh - 360px)}}

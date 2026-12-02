@@ -173,7 +173,8 @@ function descendants(root,gens){
 
 // ---------- state, zoom, pan ----------
 function readHash(){var h={};location.hash.replace(/^#/,'').split('&').forEach(function(kv){var a=kv.split('=');if(a[0])h[a[0]]=decodeURIComponent(a[1]||'')});return h}
-function go(id){var m=document.getElementById('mode').value,g=document.getElementById('gens').value;collapsed={};location.hash='id='+id+'&mode='+m+'&gens='+g+(m==='fam'?'&reach='+(readHash().reach||3):'')}
+function savedGens(){try{var v=localStorage.getItem('zt-gens');return v&&/^[2-6]$/.test(v)?v:null}catch(e){return null}}
+function go(id){var m=document.getElementById('mode').value,g=document.getElementById('gens').value;try{localStorage.setItem('zt-gens',g)}catch(e){}collapsed={};location.hash='id='+id+'&mode='+m+'&gens='+g+(m==='fam'?'&reach='+(readHash().reach||3):'')}
 function applyScale(){if(!cur)return;cur.svg.setAttribute('width',Math.round(cur.w*scale));cur.svg.setAttribute('height',Math.round(cur.h*scale));var z=document.getElementById('zoomval');if(z)z.textContent=Math.round(scale*100)+'%'}
 function setScale(s,cx,cy){
   s=Math.max(.25,Math.min(2,s));if(!cur||s===scale)return;
@@ -184,7 +185,8 @@ function fitScale(){return cur?Math.max(.25,Math.min(1.2,(box.clientWidth-16)/cu
 function startScale(){var f=fitScale();return Math.min(1,Math.max(f,box.clientWidth<700?.7:.75))}
 function redraw(keep){
   var h=readHash(),id=(h.id&&D[h.id])?h.id:window.TREE_ROOT,mode=h.mode||'anc';
-  var gens=parseInt(h.gens||(window.innerWidth<700?3:document.getElementById('gens').value),10);
+  var gens=parseInt(h.gens||savedGens()||6,10);
+  [].forEach.call(document.querySelectorAll('.startchip'),function(b){b.classList.toggle('on',b.getAttribute('data-id')===id)});
   document.getElementById('who').value=id;document.getElementById('mode').value=mode;document.getElementById('gens').value=String(gens);
   var fv=document.getElementById('famview'),ts=document.getElementById('treeshell');
   document.body.classList.toggle('fam-mode',mode==='fam');
@@ -229,6 +231,7 @@ function sheet(id){
   sheetEl.hidden=false;
 }
 function bind(){
+  [].forEach.call(document.querySelectorAll('.startchip'),function(b){b.addEventListener('click',function(){document.getElementById('who').value=b.getAttribute('data-id');go(b.getAttribute('data-id'))})});
   var sx=document.getElementById('sheetx');if(sx)sx.addEventListener('click',function(){sheetEl.hidden=true});
   if(sheetEl)sheetEl.addEventListener('click',function(e){if(e.target===sheetEl)sheetEl.hidden=true});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetEl)sheetEl.hidden=true});
