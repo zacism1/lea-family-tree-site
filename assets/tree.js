@@ -174,7 +174,14 @@ function descendants(root,gens){
 
 // Centre each generation so distant branches can spread out without pushing
 // the selected person and their closest relatives off screen.
-var CARD_W=146,CARD_H=54,CARD_GAP=14,GEN_STEP=112,VERT_TOP=39,VERT_PAD=12;
+var CARD_W=150,CARD_H=58,CARD_GAP=16,GEN_STEP=120,VERT_TOP=42,VERT_PAD=12;
+var THREADS={
+  paternal:'#d7a15d',
+  maternal:'#b5c491',
+  descendants:['#d7a15d','#b5c491','#e0a58c','#a1c4bd','#c6add3'],
+  root:'#e2bc72'
+};
+var NAME_X=42, NAME_RIGHT=14;
 function verticalTree(root,gens,desc){
   var initialDepth=phone.matches?1:2;
   var seen=new Set([root]);
@@ -193,7 +200,8 @@ function verticalTree(root,gens,desc){
       node.state=!canOpen?'limit':isOpen?'open':'closed';
       if(isOpen){
         ids.forEach(function(child,i){
-          var branchColor=depth?color:desc?KIDS[i%KIDS.length]:SIDE[i===0?'p':'m'];
+          var branchColor=depth?color:desc?THREADS.descendants[i%THREADS.descendants.length]:
+            i===0?THREADS.paternal:THREADS.maternal;
           if(desc&&seen.has(child))return;
           if(child){
             if(desc)seen.add(child);
@@ -215,7 +223,7 @@ function verticalTree(root,gens,desc){
     generations[depth].push(node);
     return node;
   }
-  var rootNode=build(root,0,'#a4492a');
+  var rootNode=build(root,0,THREADS.root);
   var lastDepth=generations.length-1;
   var widest=Math.max.apply(null,generations.map(function(row){return row.length}));
   var contentW=2*VERT_PAD+widest*(CARD_W+CARD_GAP)-CARD_GAP;
@@ -243,19 +251,21 @@ function verticalTree(root,gens,desc){
   for(var g=0;g<=lastDepth;g++){
     var label=genLabel(g,desc);
     var labelY=g*GEN_STEP+14;
-    var labelW=20+label.length*6;
-    el('rect',{class:'vertical-label-bg',x:0,y:labelY,width:labelW,height:23,rx:11.5},labels);
-    txt(labels,10,labelY+15,label,'vertical-label');
+    var labelW=28+label.length*6;
+    el('path',{class:'vertical-label-bg',
+      d:'M0 '+(labelY+11)+'l6 -11h'+(labelW-12)+'l6 11-6 11H6Z'},labels);
+    txt(labels,12,labelY+15,label,'vertical-label');
   }
   function render(node){
     var x=node.cx;
     if(node.children.length){
       var start=node.y+CARD_H,split=start+22,join=split+17;
-      el('path',{class:'link',d:'M'+x+' '+start+'V'+split,stroke:node.color},links);
+      weaveBranch(links,'M'+x+' '+start+'V'+split,node.color);
       node.children.forEach(function(child){
-        el('path',{class:'link',d:'M'+x+' '+split+'C'+x+' '+join+' '+child.cx+' '+join+' '+child.cx+' '+child.y,
-          stroke:child.color},links);
+        weaveBranch(links,'M'+x+' '+split+'C'+x+' '+join+' '+child.cx+' '+join+' '+child.cx+' '+child.y,
+          child.color,!child.id);
       });
+      if(node.children.some(function(child){return child.id}))drawSprig(links,x,split,node.color);
     }
     if(node.id){
       drawVerticalCard(cards,L,node,x);
@@ -263,13 +273,36 @@ function verticalTree(root,gens,desc){
     }else{
       var ghostCard=el('g',{class:'node ghost vertical-ghost',
         transform:'translate('+(x-CARD_W/2)+','+node.y+')'},cards);
-      el('rect',{class:'card',width:CARD_W,height:35,rx:10},ghostCard);
-      txt(ghostCard,11,22,node.label,'sub');
+      el('path',{class:'card',d:ribbonOutline(CARD_W,33)},ghostCard);
+      txt(ghostCard,CARD_W/2,21,node.label,'sub').setAttribute('text-anchor','middle');
     }
     node.children.forEach(render);
   }
   render(rootNode);
   return L;
+}
+
+function weaveBranch(links,d,color,unknown){
+  el('path',{class:'thread-shadow',d:d},links);
+  el('path',{class:'thread'+(unknown?' thread-unknown':''),d:d,stroke:color},links);
+}
+
+function drawSprig(links,x,y,color){
+  // Paired leaves mark each fork. They sit beside the fold button’s touch target.
+  var leaf='M0 0q-7 -9 -17 -8q3 10 17 8Z';
+  var sprig=el('g',{class:'woven-sprig',transform:'translate('+x+','+y+')',fill:color},links);
+  el('path',{d:leaf,transform:'translate(-10,-1)'},sprig);
+  el('path',{d:leaf,transform:'translate(10,-1) scale(-1,1)'},sprig);
+}
+
+function ribbonOutline(w,h){
+  return 'M8 1H'+(w-8)+'L'+(w-1)+' 9V'+(h-9)+'L'+(w-8)+' '+(h-1)+'H8L1 '+(h-9)+'V9Z';
+}
+
+function initials(name){
+  var words=name.replace(/\([^)]*\)/g,'').trim().split(/\s+/);
+  return (words.length===1?words:[words[0],words[words.length-1]])
+    .map(function(word){return Array.from(word)[0]||''}).join('').toUpperCase();
 }
 
 function drawVerticalCard(cards,L,node,cx){
@@ -278,12 +311,16 @@ function drawVerticalCard(cards,L,node,cx){
   var card=el('g',{class:'node vertical-node'+(root?' root':''),
     transform:'translate('+x+','+y+')',tabindex:0,role:'button',
     'aria-label':person.n+(span(person)?', '+span(person):'')},cards);
-  el('rect',{class:'card',width:CARD_W,height:CARD_H,rx:11},card);
-  if(!root)el('rect',{x:4,y:12,width:3,height:30,rx:1.5,fill:node.color},card);
-  txt(card,13,23,np.main,'nm vertical-fit');
+  el('path',{class:'card',d:ribbonOutline(CARD_W,CARD_H)},card);
+  el('path',{class:'ribbon-stitch',d:ribbonOutline(CARD_W-8,CARD_H-8),transform:'translate(4,4)'},card);
+  var cameo=el('g',{class:'woven-cameo','aria-hidden':'true'},card);
+  el('ellipse',{class:'cameo-back',cx:21,cy:CARD_H/2,rx:14,ry:18,stroke:node.color},cameo);
+  el('ellipse',{class:'cameo-stitch',cx:21,cy:CARD_H/2,rx:11,ry:15},cameo);
+  txt(cameo,21,CARD_H/2+4,initials(np.main),'cameo-initials').setAttribute('text-anchor','middle');
+  txt(card,NAME_X,24,np.main,'nm vertical-fit');
   var meta=[span(person),np.born?'n\u00e9e '+np.born:''].filter(Boolean).join(' \u00b7 ');
-  if(meta||person.th||person.bp)txt(card,13,40,meta||person.th||person.bp,'sub vertical-fit');
-  el('path',{class:'vertical-arrow',d:'M133 24l3 3-3 3'},card);
+  if(meta||person.th||person.bp)txt(card,NAME_X,42,meta||person.th||person.bp,'sub vertical-fit');
+  el('path',{class:'vertical-arrow',d:'M'+(CARD_W-12)+' 26l3 3-3 3'},card);
   var title=el('title',{},card);
   title.textContent=person.n+(span(person)?' ('+span(person)+')':'')+
     (person.bpf?'\nBorn: '+person.bpf:'');
@@ -327,29 +364,29 @@ function drawVerticalBranch(cards,node,x,desc){
 
 // The chart uses full-size text unless an individual card needs an ellipsis.
 function fitVerticalText(svg){
+  var available=CARD_W-NAME_X-NAME_RIGHT;
   svg.querySelectorAll('.nm.vertical-fit').forEach(function(name){
-    if(name.getComputedTextLength()<=CARD_W-30||!name.textContent.includes(' '))return;
+    if(name.getComputedTextLength()<=available||!name.textContent.includes(' '))return;
     var words=name.textContent.split(' '),first=words.shift();
     while(words.length>1){
       name.textContent=first+' '+words[0];
-      if(name.getComputedTextLength()>CARD_W-30)break;
+      if(name.getComputedTextLength()>available)break;
       first+=' '+words.shift();
     }
     name.textContent=first;
-    name.setAttribute('y',15);
-    var second=txt(name.parentNode,13,29,words.join(' '),'nm vertical-fit');
+    name.setAttribute('y',16);
+    var second=txt(name.parentNode,NAME_X,31,words.join(' '),'nm vertical-fit');
     second.setAttribute('aria-hidden','true');
     var meta=name.parentNode.querySelector('.sub');
-    if(meta)meta.setAttribute('y',44);
+    if(meta)meta.setAttribute('y',47);
   });
   svg.querySelectorAll('.vertical-fit').forEach(function(label){
-    var width=CARD_W-(label.classList.contains('nm')?30:25);
-    if(label.getComputedTextLength()<=width)return;
+    if(label.getComputedTextLength()<=available)return;
     var letters=Array.from(label.textContent),lo=1,hi=letters.length;
     while(lo+1<hi){
       var mid=(lo+hi)>>1;
       label.textContent=letters.slice(0,mid).join('')+'\u2026';
-      if(label.getComputedTextLength()<=width)lo=mid;
+      if(label.getComputedTextLength()<=available)lo=mid;
       else hi=mid;
     }
     label.textContent=letters.slice(0,lo).join('')+'\u2026';

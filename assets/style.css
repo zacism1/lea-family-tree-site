@@ -269,42 +269,82 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .layout-control svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
 .generation-label-short { display: none }
 .fam-mode .layout-control, .vertical-mode .location-key { display: none }
+.tapestry-title, .vertical-mode .classic-tree-title { display: none }
+.vertical-mode .tapestry-title { display: inline }
+.vertical-mode .treeh {
+  color: #36432d;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.paternal-key { background: var(--terra) }
+.maternal-key { background: var(--olive) }
+.vertical-mode .paternal-key { background: #9a5e22 }
+.vertical-mode .maternal-key { background: #677742 }
+.vertical-mode .treeshell {
+  padding: 5px;
+  background: #252c20;
+  border: 1px solid #8f7047;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px #d6ad6c, inset 0 0 0 4px #3c3426,
+    0 5px 15px #3c2e202b;
+}
 .vertical-mode .treewrap {
-  background-color: #fbf5e9;
-  background-image: radial-gradient(#88765627 .8px, transparent .8px);
-  background-size: 16px 16px;
-  border-color: #d8c8ae;
-  border-radius: 16px;
-  box-shadow: 0 6px 14px #573b2110;
+  background-color: #17251b;
+  background-image: linear-gradient(180deg, #12221926, #10201655), url("tapestry-weave.webp");
+  background-size: 100% 100%, 480px 480px;
+  border-color: #785d3a;
+  border-radius: 8px;
+  color-scheme: dark;
+  scrollbar-color: #a18655 #273427;
   min-height: 340px;
   max-height: 66vh;
 }
-.vertical-band { fill: #eee2cb; opacity: .32 }
-.vertical-rule { stroke: #d9c9ad; stroke-width: .7 }
+.vertical-band { fill: #c5a368; opacity: .035 }
+.vertical-rule { stroke: #bf9e68; stroke-width: .7; opacity: .32; stroke-dasharray: 2 4 }
 .vertical-labels { pointer-events: none }
-.vertical-label-bg { fill: #f6eddb; stroke: #ddcdb0; stroke-width: .8 }
+.vertical-label-bg { fill: #253426; stroke: #b79358; stroke-width: .85 }
 .vertical-label {
-  font-family: var(--sans);
-  fill: #64513a;
-  font-size: 10px;
+  font-family: var(--serif);
+  fill: #f0deb5;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .025em;
+  letter-spacing: .035em;
 }
-.vertical-chart .vertical-node .card { fill: #fffdf8; stroke: #ccba9e }
-.vertical-chart .vertical-node.root .card { fill: #424d2c; stroke: #424d2c; stroke-width: 1.2 }
-.vertical-chart .vertical-node.root .nm { fill: #fffdf5 }
-.vertical-chart .vertical-node.root .sub { fill: #e7e8d3 }
-.vertical-chart .vertical-node .nm { font-size: 12.5px; font-weight: 700 }
-.vertical-chart .vertical-node .sub { font-size: 10.5px }
-.vertical-arrow { fill: none; stroke: #806c51; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
-.vertical-node.root .vertical-arrow { stroke: #f3e3b8 }
-.vertical-chart .vertical-node:hover .card { stroke: #a76837; stroke-width: 2 }
-.vertical-chart .vertical-node:focus .card { stroke: #995427; stroke-width: 2.5 }
-.vertical-chart .vertical-ghost .card { fill: #fbf6eb; stroke: #baa789 }
-.vertical-chart .vertical-ghost .sub { font-size: 10.5px; font-style: normal; fill: #695941 }
-.vertical-branch .branch-pill { fill: #fffdf8; stroke-width: 1.1 }
-.vertical-branch .branch-text { fill: #55402f; font: 700 11px var(--sans); pointer-events: none }
-.vertical-branch:hover .branch-pill, .vertical-branch:focus .branch-pill { fill: #f3e5cc; stroke-width: 2 }
+.vertical-chart .vertical-node .card { fill: #ead6ad; stroke: #ae824b; stroke-width: 1.4 }
+.vertical-chart .vertical-node.root .card { fill: #59382b; stroke: #e4be77; stroke-width: 1.6 }
+.vertical-chart .ribbon-stitch {
+  fill: none;
+  stroke: #8d582e;
+  stroke-width: .8;
+  stroke-dasharray: 1.1 1.8;
+  pointer-events: none;
+}
+.vertical-chart .root .ribbon-stitch { stroke: #dcaf6e }
+.vertical-chart .woven-cameo { pointer-events: none }
+.vertical-chart .cameo-back { fill: #28372a; stroke-width: 1.5 }
+.vertical-chart .cameo-stitch { fill: none; stroke: #d8ad67; stroke-width: .7; opacity: .66 }
+.vertical-chart .cameo-initials { fill: #f3deb2; font: 700 11px var(--serif); letter-spacing: .025em }
+.vertical-chart .vertical-node .nm { fill: #33251d; font: 700 13px var(--serif) }
+.vertical-chart .vertical-node .sub { fill: #604430; font-size: 10px }
+.vertical-chart .vertical-node.root .nm { fill: #fff1d1 }
+.vertical-chart .vertical-node.root .sub { fill: #efd4a9 }
+.vertical-arrow { fill: none; stroke: #7f5834; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.vertical-node.root .vertical-arrow { stroke: #f0cc8b }
+.vertical-chart .vertical-node:hover .card { stroke: #fff0b8; stroke-width: 2 }
+.vertical-chart .vertical-node:focus-visible .card { stroke: #fff3bd; stroke-width: 2.8 }
+.vertical-chart .vertical-ghost .card { fill: #283627; stroke: #a59a72 }
+.vertical-chart .vertical-ghost .sub { fill: #e3d5b5; font-size: 10.5px; font-style: normal }
+.thread-shadow, .thread { fill: none; stroke-linecap: round; stroke-linejoin: round }
+.thread-shadow { stroke: #0f1912; stroke-width: 4; opacity: .78 }
+.thread { stroke-width: 2; opacity: .9 }
+.thread-unknown { stroke-dasharray: 2 4 }
+.woven-sprig { opacity: .88 }
+.vertical-branch .branch-pill { fill: #263829; stroke-width: 1.1 }
+.vertical-branch .branch-text { fill: #f5e5bd; font: 700 11px var(--sans); pointer-events: none }
+.vertical-branch:hover .branch-pill, .vertical-branch:focus .branch-pill { fill: #45503a; stroke-width: 2 }
+.vertical-branch:focus-visible { outline: none }
+.vertical-mode .fab { background: #283728; color: #f3deb0; border-color: #b7935b }
+.vertical-mode .fab:active { background: #44543b }
 
 @media (max-width: 980px) {
   .layout-control button { min-height: 44px }
@@ -331,5 +371,12 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
   .vertical-mode .treewrap { height: max(340px, 47dvh); max-height: none }
 }
 @media print {
+  .vertical-mode .treeshell { padding: 0; border: 0; box-shadow: none; background: none }
   .vertical-mode .treewrap { min-height: 0; max-height: none; border: 0; border-radius: 0; box-shadow: none; background: none }
+  .vertical-chart .vertical-node .card, .vertical-chart .vertical-node.root .card,
+  .vertical-chart .vertical-ghost .card, .vertical-label-bg { fill: #fff; stroke: #826747 }
+  .vertical-chart .vertical-node.root .nm, .vertical-chart .vertical-node.root .sub,
+  .vertical-chart .vertical-ghost .sub, .vertical-label { fill: #33251d }
+  .thread-shadow { display: none }
+  .thread { stroke: #755a3b }
 }
