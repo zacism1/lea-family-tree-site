@@ -139,7 +139,7 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
   .timeline{padding-left:.9rem}
   /* tree */
   .controls{gap:.6rem}.controls label{flex:1 1 100%}.controls label:nth-of-type(n+2){display:none}.controls select{width:100%;min-height:2.9rem;font-size:1rem}
-  .zoom,#expall,#print,.legend,.help>p{display:none}
+  .zoom,#expall,#print,.legend{display:none}
   .help{margin:.3rem 0}.help summary{min-height:2.4rem;display:flex;align-items:center}
   .seg-wrap{display:flex;flex-wrap:wrap;gap:.5rem;width:100%}
   .seg button{padding:.55rem .75rem}
@@ -160,7 +160,7 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 /* ===== extended family view ===== */
 .fvfind{position:relative;margin:.4rem 0 .8rem;max-width:30rem}.fvfind input{display:block;width:100%;font:inherit;font-family:var(--sans);font-size:1rem;padding:.65rem 1rem;border:1px solid var(--line);border-radius:999px;background:#fff}
 .fvres{left:0;right:auto;top:calc(100% + 4px);width:100%;max-width:none;z-index:30}
-.fam-mode .legend,.fam-mode .zoom,.fam-mode #expall,.fam-mode #print,.fam-mode .help,.fam-mode #gensseg{display:none!important}
+.fam-mode .legend,.fam-mode .zoom,.fam-mode #expall,.fam-mode #print,.fam-mode .help,.fam-mode .generation-select{display:none!important}
 .fam-mode .controls label:nth-of-type(3){display:none}
 .famview{margin:.6rem 0 1.5rem}
 .fhead{margin-bottom:.8rem}
@@ -312,9 +312,9 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
   .vertical-mode .startlab { display: none }
   .vertical-mode .startchip { min-height: 44px; padding: .3rem .28rem; font-size: .74rem; border-radius: 10px }
   .vertical-mode .controls { gap: .4rem }
-  .vertical-mode #gensseg, .vertical-mode .generation-label { display: none }
-  .vertical-mode .generation-label-short { display: inline }
-  .vertical-mode .controls .generation-select {
+  .generation-label { display: none }
+  .generation-label-short { display: inline }
+  .controls label.generation-select:nth-of-type(n+2) {
     display: inline-flex;
     flex: 0 0 auto;
     order: 2;
@@ -322,11 +322,11 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
     gap: .22rem;
     font-size: .72rem;
   }
-  .vertical-mode .generation-select select { width: auto; min-height: 44px; margin: 0; font-size: .82rem; padding: .16rem }
+  .generation-select select { width: auto; min-height: 44px; margin: 0; font-size: .82rem; padding: .16rem }
   .vertical-mode .layout-control { order: 1; padding: 2px }
-  .vertical-mode .layout-control button { gap: .24rem; padding: 0 .44rem; font-size: .75rem }
+  .vertical-mode .layout-control button { gap: .24rem; padding: 0 .34rem; font-size: .75rem }
   .vertical-mode .layout-control svg { width: 16px; height: 16px }
-  .vertical-mode #expall { display: inline-flex; align-items: center; order: 3; min-height: 44px; padding: .4rem .55rem; font-size: .73rem }
+  .vertical-mode #expall { display: inline-flex; align-items: center; order: 3; min-height: 44px; padding: .4rem .45rem; font-size: .73rem }
   .vertical-mode .treeshell { margin-top: .55rem }
   .vertical-mode .treewrap { height: max(340px, 47dvh); max-height: none }
 }

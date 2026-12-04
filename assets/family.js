@@ -36,7 +36,11 @@ function rlabel(root,x,best){
 function span(p){if(p.l)return 'living';if(!p.b&&!p.d)return '';return (p.b||'?')+'\u2013'+(p.d||'?')}
 function plain(n){return n.replace(/\s*\(born[^)]*\)/,'')}
 var ZR=window.TREE_ROOT,ZM=null;
-function go(id,reach){location.hash='id='+id+'&mode=fam&reach='+reach}
+function go(id,reach){
+  var params=new URLSearchParams(location.hash.slice(1));
+  params.set('id',id);params.set('mode','fam');params.set('reach',reach);
+  location.hash=params.toString();
+}
 
 window.renderFamily=function(box,S,reach){
   reach=reach||3;
@@ -113,8 +117,12 @@ window.renderFamily=function(box,S,reach){
 // person finder (all modes): type a name, pick a person
 var q=document.getElementById('fvq'),res=document.getElementById('fvres'),IDX=window.SEARCH_INDEX||[];
 if(q&&res){
-  function pick(id){var m=document.getElementById('mode').value||'anc';var h={};location.hash.replace(/^#/,'').split('&').forEach(function(kv){var a=kv.split('=');if(a[0])h[a[0]]=a[1]});
-    location.hash='id='+id+'&mode='+m+'&gens='+(h.gens||document.getElementById('gens').value)+(m==='fam'?'&reach='+(h.reach||3):'');res.hidden=true;q.value=''}
+  function pick(id){
+    var mode=document.getElementById('mode').value||'anc';
+    var params=new URLSearchParams(location.hash.slice(1));
+    params.set('id',id);params.set('mode',mode);
+    location.hash=params.toString();res.hidden=true;q.value='';
+  }
   q.addEventListener('input',function(){
     var t=q.value.trim().toLowerCase();if(t.length<2){res.hidden=true;return}
     var ws=t.split(/\s+/),hits=IDX.filter(function(p){return D[p.id]&&ws.every(function(w){return p.t.indexOf(w)>-1})}).slice(0,8);
