@@ -172,9 +172,8 @@ function descendants(root,gens){
   place(tree);return L;
 }
 
-// Centre each generation so distant branches can spread out without pushing
-// the selected person and their closest relatives off screen.
-var CARD_W=150,CARD_H=58,CARD_GAP=16,GEN_STEP=120,VERT_TOP=42,VERT_PAD=12;
+var CARD_W=150,CARD_H=58,CARD_GAP=18,FAMILY_GAP=34,LINE_GAP=54;
+var GEN_STEP=148,VERT_TOP=42,VERT_PAD=12,FOLD_OFFSET=22,FORK_OFFSET=40;
 var THREADS={
   paternal:'#d7a15d',
   maternal:'#b5c491',
@@ -182,6 +181,38 @@ var THREADS={
   root:'#e2bc72'
 };
 var NAME_X=42, NAME_RIGHT=14;
+function placeVerticalFamilies(parents,y,side){
+  var blocks=[],left=0,previous;
+  parents.forEach(function(parent){
+    var children=parent.children;
+    var width=children.length*(CARD_W+CARD_GAP)-CARD_GAP;
+    if(previous)left+=previous.color===parent.color?FAMILY_GAP:LINE_GAP;
+    var block={families:[{children:children,left:left}],offset:parent.cx-left-width/2};
+    // Keep each family below its source when space allows. Pack neighboring
+    // families together when their preferred positions would overlap.
+    while(blocks.length&&blocks[blocks.length-1].offset>block.offset){
+      var neighbor=blocks.pop();
+      var a=neighbor.families.length,b=block.families.length;
+      block.offset=(neighbor.offset*a+block.offset*b)/(a+b);
+      block.families=neighbor.families.concat(block.families);
+    }
+    blocks.push(block);
+    left+=width;
+    previous=parent;
+  });
+  blocks.forEach(function(block){
+    var offset=block.offset;
+    if(side==='left')offset=Math.min(offset,-LINE_GAP/2-left);
+    if(side==='right')offset=Math.max(offset,LINE_GAP/2);
+    block.families.forEach(function(family){
+      family.children.forEach(function(child,i){
+        child.cx=offset+family.left+CARD_W/2+i*(CARD_W+CARD_GAP);
+        child.y=y;
+      });
+    });
+  });
+}
+
 function verticalTree(root,gens,desc){
   var initialDepth=phone.matches?1:2;
   var seen=new Set([root]);
@@ -225,15 +256,27 @@ function verticalTree(root,gens,desc){
   }
   var rootNode=build(root,0,THREADS.root);
   var lastDepth=generations.length-1;
-  var widest=Math.max.apply(null,generations.map(function(row){return row.length}));
-  var contentW=2*VERT_PAD+widest*(CARD_W+CARD_GAP)-CARD_GAP;
-  var w=Math.max(contentW,box.clientWidth);
+  rootNode.cx=0;
+  rootNode.y=VERT_TOP;
+  for(var row=1;row<=lastDepth;row++){
+    var parents=generations[row-1].filter(function(node){return node.children.length});
+    var y=VERT_TOP+row*GEN_STEP;
+    if(desc||row===1){
+      placeVerticalFamilies(parents,y);
+    }else{
+      placeVerticalFamilies(parents.filter(function(node){return node.color===THREADS.paternal}),y,'left');
+      placeVerticalFamilies(parents.filter(function(node){return node.color===THREADS.maternal}),y,'right');
+    }
+  }
+  var minX=-box.clientWidth/2,maxX=box.clientWidth/2;
+  generations.forEach(function(row){
+    minX=Math.min(minX,row[0].cx-CARD_W/2-VERT_PAD);
+    maxX=Math.max(maxX,row[row.length-1].cx+CARD_W/2+VERT_PAD);
+  });
+  var w=Math.ceil(maxX-minX);
   var h=VERT_TOP+lastDepth*GEN_STEP+CARD_H+68;
-  generations.forEach(function(row,depth){
-    row.forEach(function(node,i){
-      node.cx=w/2+(i-(row.length-1)/2)*(CARD_W+CARD_GAP);
-      node.y=VERT_TOP+depth*GEN_STEP;
-    });
+  generations.forEach(function(row){
+    row.forEach(function(node){node.cx-=minX});
   });
   var svg=el('svg',{class:'vertical-chart',width:w,height:h,viewBox:'0 0 '+w+' '+h,
     role:'group','aria-label':desc?'Vertical descendant tree':'Vertical ancestor tree'});
@@ -259,13 +302,14 @@ function verticalTree(root,gens,desc){
   function render(node){
     var x=node.cx;
     if(node.children.length){
-      var start=node.y+CARD_H,split=start+22,join=split+17;
-      weaveBranch(links,'M'+x+' '+start+'V'+split,node.color);
+      var start=node.y+CARD_H,split=start+FORK_OFFSET;
+      var known=node.children.some(function(child){return child.id});
+      weaveBranch(links,'M'+x+' '+start+'V'+split,node.color,!known);
       node.children.forEach(function(child){
-        weaveBranch(links,'M'+x+' '+split+'C'+x+' '+join+' '+child.cx+' '+join+' '+child.cx+' '+child.y,
+        weaveBranch(links,'M'+x+' '+split+'C'+x+' '+(split+9)+' '+child.cx+' '+(child.y-10)+' '+child.cx+' '+child.y,
           child.color,!child.id);
       });
-      if(node.children.some(function(child){return child.id}))drawSprig(links,x,split,node.color);
+      if(known)drawSprig(links,x,start+FOLD_OFFSET,node.color);
     }
     if(node.id){
       drawVerticalCard(cards,L,node,x);
@@ -344,7 +388,7 @@ function drawVerticalBranch(cards,node,x,desc){
   var label=open?'\u2212':'+'+count+(limit?' \u203a':'');
   var actionLabel=limit?'Continue from':open?'Collapse branch for':'Expand branch for';
   var button=el('g',{class:'tog vertical-branch no-print',role:'button',tabindex:0,'data-person':id,
-    transform:'translate('+x+','+(node.y+CARD_H+22)+')',
+    transform:'translate('+x+','+(node.y+CARD_H+FOLD_OFFSET)+')',
     'aria-label':actionLabel+' '+D[id].n+(open?'':' ('+count+' '+(desc?'later':'earlier')+')')},cards);
   if(!limit)button.setAttribute('aria-expanded',String(open));
   var w=Math.max(26,14+label.length*7);
