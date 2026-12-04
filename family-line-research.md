@@ -114,6 +114,8 @@ The civil index records **Isabella Janet Edwards**, born at **Gobur in 1882**, t
 
 **Charles Edwards and Catherine Gibbons** married in Victoria in **1868** (3806/1868). A likely 1905 Gobur death for Charles (12756/1905) names **Charles Edwards and Sophia Baines**. A family compilation spells Sophia’s surname **Barnes**, which needs checking against a marriage or baptism. A likely 1930 Northcote death for Catherine (6807/1930) names **John Thomas Gibbons and Emma Hatch**. Researchers place Catherine in **Bampton, Oxfordshire**, which gives a parish to check. [Victorian historical index](https://my.rio.bdm.vic.gov.au/efamily-history/-) · [Edwards and Gibbons family account](https://amoswebsite.me/amos_family_pages/ancestors.html)
 
+The Albany Cemetery Board records Stanley’s death on **31 January 1991** and Nora’s on **26 June 2008**. Both are at Allambie Park Cemetery in grave **CY 892**. [Stanley’s cemetery record](https://acb.wa.gov.au/allambie-park/search-results/?formid=public-view&dbtable=deaths&no=4156) · [Nora’s cemetery record](https://acb.wa.gov.au/allambie-park/search-results/?formid=public-view&dbtable=deaths&no=5830)
+
 ### Nora Bartel’s parents
 
 **Nora Bartel’s 1922 Wodonga birth** (36402/1922) identifies her parents as **Christopher John Bartel and Louisa Dutton**. The same pair appear on the 1925 and 1926 Wodonga birth entries for **Daisy Evelyn and Edith Lois Bartel**. The wedding report gives her father’s initials, C. J., and places the family at **Wooragee**. [Wedding report](https://trove.nla.gov.au/newspaper/article/268228688) · [Victorian historical index](https://my.rio.bdm.vic.gov.au/efamily-history/-)
