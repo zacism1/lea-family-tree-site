@@ -24,7 +24,7 @@ function drawNode(L,id,x,y,o){
   el('rect',{class:'card',width:W,height:H,rx:8},g);
   if(o.color)el('rect',{class:'stripe',x:1.5,y:7,width:4,height:H-14,rx:2,fill:o.color},g);
   txt(g,14,20,clip(np.main,30),'nm');
-  var sub=[span(p)];if(np.born)sub.push('n\u00e9e '+np.born);if(p.th)sub.push(p.th+(p.tu?' (?)':''));
+  var sub=[p.researchHint,span(p)];if(np.born)sub.push('n\u00e9e '+np.born);if(p.th)sub.push(p.th+(p.tu?' (?)':''));
   txt(g,14,36,clip(sub.filter(Boolean).join(' \u00b7 '),p.th?34:26),'sub');
   var bpTxt=p.bp?('b. '+clip(p.bp,32)):'birth place unknown';
   if(p.bp){el('circle',{cx:18,cy:52,r:3.2,fill:BC[p.bc]||BC.l},g);txt(g,26,56,bpTxt,'bp')}
