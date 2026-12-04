@@ -238,3 +238,98 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .evidence td, .evidence th {padding:.5rem; border-bottom:1px solid #d8ccb9; text-align:left; vertical-align:top; overflow-wrap:anywhere}
 @media(max-width:650px){.records-gallery{grid-template-columns:1fr}.records-gallery img{height:15rem}.evidence td,.evidence th{padding:.3rem}}
 .record-image {max-width:42rem; margin:1.25rem 0}.record-image img {display:block; max-width:100%; width:auto; height:auto; max-height:26rem}.record-image figcaption {margin:.5rem 0; line-height:1.5}
+.layout-control {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  background: #eee5d5;
+  border: 1px solid #dcccb3;
+  border-radius: 12px;
+}
+.layout-control button {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: 0 .68rem;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #624c3b;
+  font: 600 .8rem var(--sans);
+  cursor: pointer;
+}
+.layout-control button[aria-pressed="true"] {
+  background: #fffdf7;
+  border-color: #d8c8ae;
+  color: #463022;
+  box-shadow: 0 1px 2px #59402a1c;
+}
+.layout-control button:focus-visible { outline: 2px solid var(--terra); outline-offset: -2px }
+.layout-control svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.generation-label-short { display: none }
+.fam-mode .layout-control, .vertical-mode .location-key { display: none }
+.vertical-mode .treewrap {
+  background-color: #fbf5e9;
+  background-image: radial-gradient(#88765627 .8px, transparent .8px);
+  background-size: 16px 16px;
+  border-color: #d8c8ae;
+  border-radius: 16px;
+  box-shadow: 0 6px 14px #573b2110;
+  min-height: 340px;
+  max-height: 66vh;
+}
+.vertical-band { fill: #eee2cb; opacity: .32 }
+.vertical-rule { stroke: #d9c9ad; stroke-width: .7 }
+.vertical-labels { pointer-events: none }
+.vertical-label-bg { fill: #f6eddb; stroke: #ddcdb0; stroke-width: .8 }
+.vertical-label {
+  font-family: var(--sans);
+  fill: #64513a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+.vertical-chart .vertical-node .card { fill: #fffdf8; stroke: #ccba9e }
+.vertical-chart .vertical-node.root .card { fill: #424d2c; stroke: #424d2c; stroke-width: 1.2 }
+.vertical-chart .vertical-node.root .nm { fill: #fffdf5 }
+.vertical-chart .vertical-node.root .sub { fill: #e7e8d3 }
+.vertical-chart .vertical-node .nm { font-size: 12.5px; font-weight: 700 }
+.vertical-chart .vertical-node .sub { font-size: 10.5px }
+.vertical-arrow { fill: none; stroke: #806c51; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.vertical-node.root .vertical-arrow { stroke: #f3e3b8 }
+.vertical-chart .vertical-node:hover .card { stroke: #a76837; stroke-width: 2 }
+.vertical-chart .vertical-node:focus .card { stroke: #995427; stroke-width: 2.5 }
+.vertical-chart .vertical-ghost .card { fill: #fbf6eb; stroke: #baa789 }
+.vertical-chart .vertical-ghost .sub { font-size: 10.5px; font-style: normal; fill: #695941 }
+.vertical-branch .branch-pill { fill: #fffdf8; stroke-width: 1.1 }
+.vertical-branch .branch-text { fill: #55402f; font: 700 11px var(--sans); pointer-events: none }
+.vertical-branch:hover .branch-pill, .vertical-branch:focus .branch-pill { fill: #f3e5cc; stroke-width: 2 }
+
+@media (max-width: 980px) {
+  .layout-control button { min-height: 44px }
+  .vertical-mode .starts { gap: .32rem; margin: .1rem 0 .5rem }
+  .vertical-mode .startlab { display: none }
+  .vertical-mode .startchip { min-height: 44px; padding: .3rem .28rem; font-size: .74rem; border-radius: 10px }
+  .vertical-mode .controls { gap: .4rem }
+  .vertical-mode #gensseg, .vertical-mode .generation-label { display: none }
+  .vertical-mode .generation-label-short { display: inline }
+  .vertical-mode .controls .generation-select {
+    display: inline-flex;
+    flex: 0 0 auto;
+    order: 2;
+    align-items: center;
+    gap: .22rem;
+    font-size: .72rem;
+  }
+  .vertical-mode .generation-select select { width: auto; min-height: 44px; margin: 0; font-size: .82rem; padding: .16rem }
+  .vertical-mode .layout-control { order: 1; padding: 2px }
+  .vertical-mode .layout-control button { gap: .24rem; padding: 0 .44rem; font-size: .75rem }
+  .vertical-mode .layout-control svg { width: 16px; height: 16px }
+  .vertical-mode #expall { display: inline-flex; align-items: center; order: 3; min-height: 44px; padding: .4rem .55rem; font-size: .73rem }
+  .vertical-mode .treeshell { margin-top: .55rem }
+  .vertical-mode .treewrap { height: max(340px, 47dvh); max-height: none }
+}
+@media print {
+  .vertical-mode .treewrap { min-height: 0; max-height: none; border: 0; border-radius: 0; box-shadow: none; background: none }
+}
