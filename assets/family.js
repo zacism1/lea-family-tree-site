@@ -50,7 +50,7 @@ window.renderFamily=function(box,S,reach){
   function tags(x){
     var t=[];if(x===S)t.push('<span class="tag me">selected</span>');
     else{var l=rlabel(S,x,best);if(l)t.push('<span class="tag">'+esc(l)+'</span>')}
-    var z=zlab(x);if(z)t.push('<span class="tag z">'+esc(z)+'</span>');
+    var z=zlab(x);if(z)t.push('<span class="tag z">'+esc(z)+'</span>');if(D[x].hy)t.push('<span class="tag hy">possible ancestor</span>');
     return t.join('')}
   function partners(x){var p=D[x].sp.filter(function(s){return D[s]});if(!p.length)return '';
     return '<div class="fpart">with '+p.map(function(s){return '<a href="people/'+s+'.html">'+esc(plain(D[s].n))+'</a>'}).join(', ')+'</div>'}

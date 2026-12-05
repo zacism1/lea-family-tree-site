@@ -398,3 +398,6 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
   .thread-shadow { display: none }
   .thread { stroke: #755a3b }
 }
+
+.timeline li.altev{background:#fff7e3;border-left:3px dashed #d9a441;padding-left:.5rem}.badge.c-alt{background:#fff1cc;color:#7a5410;border:1px dashed #d9a441}.tag.hy{background:#fff1cc;color:#7a5410;border:1px dashed #d9a441}.hypobox{background:#fff7e3;border:1px dashed #d9a441;border-left:5px solid #d9a441;border-radius:10px;padding:.6rem 1rem;margin:.6rem 0}
+.node.hypo .card{stroke-dasharray:5 3;stroke:#d9a441;fill:#fffaf0}

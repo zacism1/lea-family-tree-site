@@ -21,7 +21,7 @@ function ancCount(id,seen){seen=seen||{};var p=D[id],n=0;[p.f,p.m].forEach(funct
 function descCount(id,seen){seen=seen||{};var n=0;D[id].c.forEach(function(x){if(!seen[x]){seen[x]=1;n+=1+descCount(x,seen)}});return n}
 
 function drawNode(L,id,x,y,o){
-  var p=D[id],np=nameParts(p),g=el('g',{class:'node'+(o.root?' root':''),transform:'translate('+x+','+y+')',tabindex:0,role:'link'},L.nodes);
+  var p=D[id],np=nameParts(p),g=el('g',{class:'node'+(o.root?' root':'')+(p.hy?' hypo':''),transform:'translate('+x+','+y+')',tabindex:0,role:'link'},L.nodes);
   el('rect',{class:'card',width:W,height:H,rx:8},g);
   if(o.color)el('rect',{class:'stripe',x:1.5,y:7,width:4,height:H-14,rx:2,fill:o.color},g);
   txt(g,14,20,clip(np.main,30),'nm');
@@ -128,7 +128,7 @@ function pedigree(root,gens){
       else{var gy=top+slot*ROWH+ROWH/2;slot++;ghost(L,PAD+(g+1)*(W+GAPX),gy,pr[1]+' not yet identified');ys.push(gy)}
     });
     cy=(ys[0]+ys[ys.length-1])/2;
-    bracket(L,x,cy,ys,g===0?'#a4492a':SIDE[side],1,p.fatherDisputed?[true]:null);
+    bracket(L,x,cy,ys,g===0?'#a4492a':SIDE[side],1,p.pp?ys.map(function(){return true}):(p.fatherDisputed?[true]:null));
     drawNode(L,id,x,cy-H/2,{root:g===0,color:g===0?'#a4492a':SIDE[side]});
     if(g===0)sibLine(L,id,x,cy);
     if(g>0)toggle(L,id,x+W,cy,'open',0,SIDE[side]);
@@ -163,7 +163,7 @@ function descendants(root,gens){
     if(!n.kids.length){cy=TOP+PAD/2+slot*DR+DR/2-6;slot++}
     else{
       var ys=n.kids.map(place);
-      var disputed=n.kids.map(function(kid){return D[kid.id].fatherDisputed&&D[kid.id].f===n.id});
+      var disputed=n.kids.map(function(kid){return D[kid.id].pp||D[kid.id].fatherDisputed&&D[kid.id].f===n.id});
       cy=(ys[0]+ys[ys.length-1])/2;
       bracket(L,x,cy,ys,color,1,disputed);
     }
@@ -316,7 +316,7 @@ function verticalTree(root,gens,desc){
       weaveBranch(links,'M'+x+' '+start+'V'+split,node.color,!known);
       node.children.forEach(function(child){
         var person=D[desc?child.id:node.id];
-        var disputed=person&&person.fatherDisputed&&person.f===(desc?node.id:child.id);
+        var disputed=person&&(person.pp||person.fatherDisputed&&person.f===(desc?node.id:child.id));
         weaveBranch(links,'M'+x+' '+split+'C'+x+' '+(split+9)+' '+child.cx+' '+(child.y-10)+' '+child.cx+' '+child.y,
           child.color,!child.id,disputed);
       });
@@ -364,7 +364,7 @@ function initials(name){
 function drawVerticalCard(cards,L,node,cx){
   var id=node.id,person=D[id],np=nameParts(person);
   var x=cx-CARD_W/2,y=node.y,root=node.depth===0;
-  var card=el('g',{class:'node vertical-node'+(root?' root':''),
+  var card=el('g',{class:'node vertical-node'+(root?' root':'')+(D[node.id]&&D[node.id].hy?' hypo':''),
     transform:'translate('+x+','+y+')',tabindex:0,role:'button',
     'aria-label':person.n+(span(person)?', '+span(person):'')},cards);
   el('path',{class:'card',d:ribbonOutline(CARD_W,CARD_H)},card);
@@ -569,7 +569,7 @@ function sheet(id){
   var h=document.getElementById('sheetbody'),nm=nameParts(p);
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var par=[p.f,p.m].filter(Boolean).map(function(x){
-    return esc(D[x].n.replace(/\s*\(born[^)]*\)/,''))+(p.fatherDisputed&&x===p.f?' (disputed)':'');
+    return esc(D[x].n.replace(/\s*\(born[^)]*\)/,''))+(p.pp?' (possible)':(p.fatherDisputed&&x===p.f?' (disputed)':''));
   }).join(' & ');
   h.innerHTML='<h3>'+esc(nm.main)+'</h3>'+(p.th?'<p class="th" lang="th">'+esc(p.th)+'</p>':'')+'<p class="muted">'+esc([sp,nm.born?'n\u00e9e '+nm.born:''].filter(Boolean).join(' \u00b7 '))+'</p><p>'+esc(bp)+'</p>'+(par?'<p class="muted small">Parents: '+par+'</p>':'')+
    (p.st?'<div class="sheetstory"><span class="badge '+({confirmed:'c-confirmed',probable:'c-probable'}[p.stc]||'c-lead')+'">'+esc(p.stc||'story')+'</span>'+esc(p.st)+'<br><a href="people/'+id+'.html#story">Read more</a></div>':'')+
