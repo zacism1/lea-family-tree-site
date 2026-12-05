@@ -11,7 +11,8 @@ var SIDE={p:'#a4492a',m:'#66742f'};          // father's side / mother's side
 var KIDS=['#a4492a','#66742f','#c58f2c','#5b7c8d','#8a5a7a'];
 var BC={c:'#66742f',p:'#c58f2c',l:'#a4492a'}; // birth-place confidence dots
 var D=window.TREE_DATA,box=document.getElementById('tree');
-var collapsed={},scale=1,cur=null;
+var collapsed={},scale=1,cur=null,verticalShowAll=true;
+var phone=window.matchMedia('(max-width: 760px)');
 function coarse(){return (window.matchMedia&&matchMedia('(pointer:coarse)').matches)||window.innerWidth<700} // cur = {svg,w,h,rootY}
 
 function span(p){if(p.l)return 'living';if(!p.b&&!p.d)return '';return (p.bx&&p.b?'c. ':'')+(p.b||'?')+'\u2013'+(p.d||'?')}
@@ -64,11 +65,15 @@ function more(L,id,x,cy,count,label){ // generation limit reached: jump to this 
   g.addEventListener('click',function(e){e.stopPropagation();go(id)});
   var t=el('title',{},g);t.textContent='Beyond the generations shown. Click to centre the tree on this person.';
 }
-function bracket(L,x,cy,ys,color,dir){ // elbow from node edge to several targets one column over
+function bracket(L,x,cy,ys,color,dir,disputed){ // elbow from node edge to several targets one column over
   var bx=x+(dir>0?W+GAPX/2:-GAPX/2),sx=x+(dir>0?W:0),tx=x+(dir>0?W+GAPX:-GAPX+0);
   var lo=Math.min.apply(0,ys.concat([cy])),hi=Math.max.apply(0,ys.concat([cy]));
   var d='M'+sx+' '+cy+'H'+bx+'M'+bx+' '+lo+'V'+hi;
-  ys.forEach(function(y){d+='M'+bx+' '+y+'H'+tx});
+  ys.forEach(function(y,i){
+    var edge='M'+bx+' '+y+'H'+tx;
+    if(disputed&&disputed[i])el('path',{class:'link parentage-disputed',d:edge,stroke:color},L.links);
+    else d+=edge;
+  });
   el('path',{class:'link',d:d,stroke:color||'#bba98c'},L.links);
   el('circle',{cx:bx,cy:cy,r:3,fill:color||'#bba98c'},L.links);
 }
@@ -123,7 +128,7 @@ function pedigree(root,gens){
       else{var gy=top+slot*ROWH+ROWH/2;slot++;ghost(L,PAD+(g+1)*(W+GAPX),gy,pr[1]+' not yet identified');ys.push(gy)}
     });
     cy=(ys[0]+ys[ys.length-1])/2;
-    bracket(L,x,cy,ys,g===0?'#a4492a':SIDE[side],1);
+    bracket(L,x,cy,ys,g===0?'#a4492a':SIDE[side],1,p.fatherDisputed?[true]:null);
     drawNode(L,id,x,cy-H/2,{root:g===0,color:g===0?'#a4492a':SIDE[side]});
     if(g===0)sibLine(L,id,x,cy);
     if(g>0)toggle(L,id,x+W,cy,'open',0,SIDE[side]);
@@ -156,7 +161,12 @@ function descendants(root,gens){
   function place(n){
     var x=PAD+n.g*(W+GAPX),cy,color=n.g===0?'#a4492a':KIDS[n.idx%KIDS.length];
     if(!n.kids.length){cy=TOP+PAD/2+slot*DR+DR/2-6;slot++}
-    else{var ys=n.kids.map(place);cy=(ys[0]+ys[ys.length-1])/2;bracket(L,x,cy,ys,color,1)}
+    else{
+      var ys=n.kids.map(place);
+      var disputed=n.kids.map(function(kid){return D[kid.id].fatherDisputed&&D[kid.id].f===n.id});
+      cy=(ys[0]+ys[ys.length-1])/2;
+      bracket(L,x,cy,ys,color,1,disputed);
+    }
     drawNode(L,n.id,x,cy-H/2,{root:n.g===0,color:color});
     var p=D[n.id];
     if(p.sp.length){var names=p.sp.map(function(s){return D[s]?D[s].n.replace(/\s*\(born[^)]*\)/,''):''}).filter(Boolean).join(' & ');
@@ -171,57 +181,396 @@ function descendants(root,gens){
   place(tree);return L;
 }
 
+var CARD_W=150,CARD_H=58,CARD_GAP=18,FAMILY_GAP=34,LINE_GAP=54;
+var GEN_STEP=148,VERT_TOP=42,VERT_PAD=12,FOLD_OFFSET=22,FORK_OFFSET=40;
+var THREADS={
+  paternal:'#d7a15d',
+  maternal:'#b5c491',
+  descendants:['#d7a15d','#b5c491','#e0a58c','#a1c4bd','#c6add3'],
+  root:'#e2bc72'
+};
+var NAME_X=42, NAME_RIGHT=14;
+function placeVerticalFamilies(parents,y,side){
+  var blocks=[],left=0,previous;
+  parents.forEach(function(parent){
+    var children=parent.children;
+    var width=children.length*(CARD_W+CARD_GAP)-CARD_GAP;
+    if(previous)left+=previous.color===parent.color?FAMILY_GAP:LINE_GAP;
+    var block={families:[{children:children,left:left}],offset:parent.cx-left-width/2};
+    // Keep each family below its source when space allows. Pack neighboring
+    // families together when their preferred positions would overlap.
+    while(blocks.length&&blocks[blocks.length-1].offset>block.offset){
+      var neighbor=blocks.pop();
+      var a=neighbor.families.length,b=block.families.length;
+      block.offset=(neighbor.offset*a+block.offset*b)/(a+b);
+      block.families=neighbor.families.concat(block.families);
+    }
+    blocks.push(block);
+    left+=width;
+    previous=parent;
+  });
+  blocks.forEach(function(block){
+    var offset=block.offset;
+    if(side==='left')offset=Math.min(offset,-LINE_GAP/2-left);
+    if(side==='right')offset=Math.max(offset,LINE_GAP/2);
+    block.families.forEach(function(family){
+      family.children.forEach(function(child,i){
+        child.cx=offset+family.left+CARD_W/2+i*(CARD_W+CARD_GAP);
+        child.y=y;
+      });
+    });
+  });
+}
+
+function verticalTree(root,gens,desc){
+  var initialDepth=phone.matches?1:2;
+  var seen=new Set([root]);
+  var generations=[];
+  function build(id,depth,color){
+    var person=D[id];
+    var ids=desc?person.c.filter(function(child){return D[child]}):[person.f,person.m];
+    var hasBranch=ids.some(Boolean);
+    var canOpen=depth<gens-1;
+    var isOpen=canOpen&&(collapsed[id]===false||
+      (collapsed[id]!==true&&(verticalShowAll||depth<initialDepth)));
+    var node={id:id,depth:depth,color:color,children:[],state:null};
+    if(!generations[depth])generations[depth]=[];
+    generations[depth].push(node);
+    if(hasBranch){
+      node.state=!canOpen?'limit':isOpen?'open':'closed';
+      if(isOpen){
+        ids.forEach(function(child,i){
+          var branchColor=depth?color:desc?THREADS.descendants[i%THREADS.descendants.length]:
+            i===0?THREADS.paternal:THREADS.maternal;
+          if(desc&&seen.has(child))return;
+          if(child){
+            if(desc)seen.add(child);
+            node.children.push(build(child,depth+1,branchColor));
+          }else{
+            node.children.push(unknown(depth+1,branchColor,i===0?'Father unknown':'Mother unknown'));
+          }
+        });
+        if(!node.children.length)node.state=null;
+      }
+    }else if(!desc&&isOpen){
+      node.children.push(unknown(depth+1,color,'Parents unknown'));
+    }
+    return node;
+  }
+  function unknown(depth,color,label){
+    var node={depth:depth,color:color,label:label,children:[]};
+    if(!generations[depth])generations[depth]=[];
+    generations[depth].push(node);
+    return node;
+  }
+  var rootNode=build(root,0,THREADS.root);
+  var lastDepth=generations.length-1;
+  rootNode.cx=0;
+  rootNode.y=VERT_TOP;
+  for(var row=1;row<=lastDepth;row++){
+    var parents=generations[row-1].filter(function(node){return node.children.length});
+    var y=VERT_TOP+row*GEN_STEP;
+    if(desc||row===1){
+      placeVerticalFamilies(parents,y);
+    }else{
+      placeVerticalFamilies(parents.filter(function(node){return node.color===THREADS.paternal}),y,'left');
+      placeVerticalFamilies(parents.filter(function(node){return node.color===THREADS.maternal}),y,'right');
+    }
+  }
+  var minX=-box.clientWidth/2,maxX=box.clientWidth/2;
+  generations.forEach(function(row){
+    minX=Math.min(minX,row[0].cx-CARD_W/2-VERT_PAD);
+    maxX=Math.max(maxX,row[row.length-1].cx+CARD_W/2+VERT_PAD);
+  });
+  var w=Math.ceil(maxX-minX);
+  var h=VERT_TOP+lastDepth*GEN_STEP+CARD_H+68;
+  generations.forEach(function(row){
+    row.forEach(function(node){node.cx-=minX});
+  });
+  var svg=el('svg',{class:'vertical-chart',width:w,height:h,viewBox:'0 0 '+w+' '+h,
+    role:'group','aria-label':desc?'Vertical descendant tree':'Vertical ancestor tree'});
+  var bands=el('g',{'aria-hidden':'true'},svg);
+  for(var depth=0;depth<=lastDepth;depth++){
+    var y=depth*GEN_STEP;
+    if(depth%2)el('rect',{class:'vertical-band',x:0,y:y,width:w,height:GEN_STEP},bands);
+    if(depth)el('path',{class:'vertical-rule',d:'M0 '+y+'H'+w},bands);
+  }
+  var links=el('g',{'aria-hidden':'true'},svg);
+  var cards=el('g',{},svg);
+  var labels=el('g',{'aria-hidden':'true','class':'vertical-labels'},svg);
+  var L={svg:svg,w:w,h:h,pos:{},rootX:rootNode.cx,rootY:VERT_TOP+CARD_H/2,
+    step:GEN_STEP,labels:labels,vertical:true};
+  for(var g=0;g<=lastDepth;g++){
+    var label=genLabel(g,desc);
+    var labelY=g*GEN_STEP+14;
+    var labelW=28+label.length*6;
+    el('path',{class:'vertical-label-bg',
+      d:'M0 '+(labelY+11)+'l6 -11h'+(labelW-12)+'l6 11-6 11H6Z'},labels);
+    txt(labels,12,labelY+15,label,'vertical-label');
+  }
+  function render(node){
+    var x=node.cx;
+    if(node.children.length){
+      var start=node.y+CARD_H,split=start+FORK_OFFSET;
+      var known=node.children.some(function(child){return child.id});
+      weaveBranch(links,'M'+x+' '+start+'V'+split,node.color,!known);
+      node.children.forEach(function(child){
+        var person=D[desc?child.id:node.id];
+        var disputed=person&&person.fatherDisputed&&person.f===(desc?node.id:child.id);
+        weaveBranch(links,'M'+x+' '+split+'C'+x+' '+(split+9)+' '+child.cx+' '+(child.y-10)+' '+child.cx+' '+child.y,
+          child.color,!child.id,disputed);
+      });
+      if(known)drawSprig(links,x,start+FOLD_OFFSET,node.color);
+    }
+    if(node.id){
+      drawVerticalCard(cards,L,node,x);
+      if(node.state&&node.depth)drawVerticalBranch(cards,node,x,desc);
+    }else{
+      var ghostCard=el('g',{class:'node ghost vertical-ghost',
+        transform:'translate('+(x-CARD_W/2)+','+node.y+')'},cards);
+      el('path',{class:'card',d:ribbonOutline(CARD_W,33)},ghostCard);
+      txt(ghostCard,CARD_W/2,21,node.label,'sub').setAttribute('text-anchor','middle');
+    }
+    node.children.forEach(render);
+  }
+  render(rootNode);
+  return L;
+}
+
+function weaveBranch(links,d,color,unknown,disputed){
+  var mark=disputed?' parentage-disputed':'';
+  el('path',{class:'thread-shadow'+mark,d:d},links);
+  el('path',{class:'thread'+(unknown?' thread-unknown':'')+mark,d:d,stroke:color},links);
+}
+
+function drawSprig(links,x,y,color){
+  // Paired leaves mark each fork. They sit beside the fold button’s touch target.
+  var leaf='M0 0q-7 -9 -17 -8q3 10 17 8Z';
+  var sprig=el('g',{class:'woven-sprig',transform:'translate('+x+','+y+')',fill:color},links);
+  el('path',{d:leaf,transform:'translate(-10,-1)'},sprig);
+  el('path',{d:leaf,transform:'translate(10,-1) scale(-1,1)'},sprig);
+}
+
+function ribbonOutline(w,h){
+  return 'M8 1H'+(w-8)+'L'+(w-1)+' 9V'+(h-9)+'L'+(w-8)+' '+(h-1)+'H8L1 '+(h-9)+'V9Z';
+}
+
+function initials(name){
+  var words=name.replace(/\([^)]*\)/g,'').trim().split(/\s+/);
+  return (words.length===1?words:[words[0],words[words.length-1]])
+    .map(function(word){return Array.from(word)[0]||''}).join('').toUpperCase();
+}
+
+function drawVerticalCard(cards,L,node,cx){
+  var id=node.id,person=D[id],np=nameParts(person);
+  var x=cx-CARD_W/2,y=node.y,root=node.depth===0;
+  var card=el('g',{class:'node vertical-node'+(root?' root':''),
+    transform:'translate('+x+','+y+')',tabindex:0,role:'button',
+    'aria-label':person.n+(span(person)?', '+span(person):'')},cards);
+  el('path',{class:'card',d:ribbonOutline(CARD_W,CARD_H)},card);
+  el('path',{class:'ribbon-stitch',d:ribbonOutline(CARD_W-8,CARD_H-8),transform:'translate(4,4)'},card);
+  var cameo=el('g',{class:'woven-cameo','aria-hidden':'true'},card);
+  el('ellipse',{class:'cameo-back',cx:21,cy:CARD_H/2,rx:14,ry:18,stroke:node.color},cameo);
+  el('ellipse',{class:'cameo-stitch',cx:21,cy:CARD_H/2,rx:11,ry:15},cameo);
+  txt(cameo,21,CARD_H/2+4,initials(np.main),'cameo-initials').setAttribute('text-anchor','middle');
+  txt(card,NAME_X,24,np.main,'nm vertical-fit');
+  var meta=[span(person),np.born?'n\u00e9e '+np.born:''].filter(Boolean).join(' \u00b7 ');
+  if(meta||person.th||person.bp)txt(card,NAME_X,42,meta||person.th||person.bp,'sub vertical-fit');
+  el('path',{class:'vertical-arrow',d:'M'+(CARD_W-12)+' 26l3 3-3 3'},card);
+  var title=el('title',{},card);
+  title.textContent=person.n+(span(person)?' ('+span(person)+')':'')+
+    (person.bpf?'\nBorn: '+person.bpf:'');
+  card.addEventListener('click',function(){sheet(id)});
+  card.addEventListener('keydown',activate(function(){sheet(id)}));
+  L.pos[id]=L.pos[id]||{x:x,y:y};
+}
+
+function activate(action){
+  return function(event){
+    if(event.key==='Enter'||event.key===' '){
+      event.preventDefault();
+      action();
+    }
+  };
+}
+
+function drawVerticalBranch(cards,node,x,desc){
+  var id=node.id,state=node.state,open=state==='open',limit=state==='limit';
+  var count=open?0:(desc?descCount(id):ancCount(id));
+  var label=open?'\u2212':'+'+count+(limit?' \u203a':'');
+  var actionLabel=limit?'Continue from':open?'Collapse branch for':'Expand branch for';
+  var button=el('g',{class:'tog vertical-branch no-print',role:'button',tabindex:0,'data-person':id,
+    transform:'translate('+x+','+(node.y+CARD_H+FOLD_OFFSET)+')',
+    'aria-label':actionLabel+' '+D[id].n+(open?'':' ('+count+' '+(desc?'later':'earlier')+')')},cards);
+  if(!limit)button.setAttribute('aria-expanded',String(open));
+  var w=Math.max(26,14+label.length*7);
+  el('rect',{x:-Math.max(22,w/2),y:-20,width:Math.max(44,w),height:40,fill:'transparent'},button);
+  el('rect',{class:'branch-pill',x:-w/2,y:-11,width:w,height:22,rx:11,stroke:node.color},button);
+  txt(button,0,4,label,'branch-text').setAttribute('text-anchor','middle');
+  function action(){
+    if(limit){go(id);return}
+    collapsed[id]=open;
+    redraw(true,id);
+    var focus=box.querySelector('.vertical-branch[data-person="'+id+'"]');
+    if(focus)focus.focus({preventScroll:true});
+  }
+  button.addEventListener('click',action);
+  button.addEventListener('keydown',activate(action));
+}
+
+// The chart uses full-size text unless an individual card needs an ellipsis.
+function fitVerticalText(svg){
+  var available=CARD_W-NAME_X-NAME_RIGHT;
+  svg.querySelectorAll('.nm.vertical-fit').forEach(function(name){
+    if(name.getComputedTextLength()<=available||!name.textContent.includes(' '))return;
+    var words=name.textContent.split(' '),first=words.shift();
+    while(words.length>1){
+      name.textContent=first+' '+words[0];
+      if(name.getComputedTextLength()>available)break;
+      first+=' '+words.shift();
+    }
+    name.textContent=first;
+    name.setAttribute('y',16);
+    var second=txt(name.parentNode,NAME_X,31,words.join(' '),'nm vertical-fit');
+    second.setAttribute('aria-hidden','true');
+    var meta=name.parentNode.querySelector('.sub');
+    if(meta)meta.setAttribute('y',47);
+  });
+  svg.querySelectorAll('.vertical-fit').forEach(function(label){
+    if(label.getComputedTextLength()<=available)return;
+    var letters=Array.from(label.textContent),lo=1,hi=letters.length;
+    while(lo+1<hi){
+      var mid=(lo+hi)>>1;
+      label.textContent=letters.slice(0,mid).join('')+'\u2026';
+      if(label.getComputedTextLength()<=available)lo=mid;
+      else hi=mid;
+    }
+    label.textContent=letters.slice(0,lo).join('')+'\u2026';
+  });
+}
+
 // ---------- state, zoom, pan ----------
 function readHash(){var h={};location.hash.replace(/^#/,'').split('&').forEach(function(kv){var a=kv.split('=');if(a[0])h[a[0]]=decodeURIComponent(a[1]||'')});return h}
-function savedGens(){try{var v=localStorage.getItem('zt-gens');return v&&/^[2-6]$/.test(v)?v:null}catch(e){return null}}
-function go(id){var m=document.getElementById('mode').value,g=document.getElementById('gens').value;try{localStorage.setItem('zt-gens',g)}catch(e){}collapsed={};location.hash='id='+id+'&mode='+m+'&gens='+g+(m==='fam'?'&reach='+(readHash().reach||3):'')}
-function applyScale(){if(!cur)return;cur.svg.setAttribute('width',Math.round(cur.w*scale));cur.svg.setAttribute('height',Math.round(cur.h*scale));var z=document.getElementById('zoomval');if(z)z.textContent=Math.round(scale*100)+'%'}
+function validGens(value){return /^[2-8]$/.test(value)}
+function gensKey(){return phone.matches?'zt-gens-phone':'zt-gens-desktop'}
+function generationDepth(h){
+  if(validGens(h.gens))return Number(h.gens);
+  try{
+    var saved=localStorage.getItem(gensKey());
+    if(validGens(saved))return Number(saved);
+  }catch(e){}
+  return phone.matches?6:8;
+}
+function validLayout(layout){return layout==='vertical'||layout==='sideways'}
+function savedLayout(){try{return localStorage.getItem('zt-layout')}catch(e){return null}}
+function layoutFor(h){
+  if(validLayout(h.layout))return h.layout;
+  var saved=savedLayout();
+  return validLayout(saved)?saved:'vertical';
+}
+function go(id,layout,depth){
+  var m=document.getElementById('mode').value,h=readHash();
+  layout=layout||h.layout||savedLayout();
+  var next='id='+id+'&mode='+m+(m==='fam'?'&reach='+(h.reach||3):'');
+  var gens=depth||h.gens;
+  if(validGens(gens))next+='&gens='+gens;
+  if(validLayout(layout))next+='&layout='+layout;
+  if(location.hash!=='#'+next)location.hash=next;
+  else snapTo(id,true);
+}
+function positionLabels(){
+  if(cur&&cur.vertical)cur.labels.setAttribute('transform','translate('+(box.scrollLeft/scale+12)+' 0)');
+}
+function applyScale(){if(!cur)return;cur.svg.setAttribute('width',Math.round(cur.w*scale));cur.svg.setAttribute('height',Math.round(cur.h*scale));var z=document.getElementById('zoomval');if(z)z.textContent=Math.round(scale*100)+'%';positionLabels()}
 function setScale(s,cx,cy){
   s=Math.max(.25,Math.min(2,s));if(!cur||s===scale)return;
   var wr=box,k=s/scale;var px=(cx==null?wr.clientWidth/2:cx),py=(cy==null?wr.clientHeight/2:cy);
   var ax=(wr.scrollLeft+px)*k-px,ay=(wr.scrollTop+py)*k-py;scale=s;applyScale();wr.scrollLeft=ax;wr.scrollTop=ay;
 }
 function fitScale(){return cur?Math.max(.25,Math.min(1.2,(box.clientWidth-16)/cur.w)):1}
-function startScale(){var f=fitScale();return Math.min(1,Math.max(f,box.clientWidth<700?.7:.75))}
-function redraw(keep){
+function startScale(){
+  if(cur.vertical)return Math.max(.8,Math.min(1,box.clientWidth/(2*CARD_W+CARD_GAP+2*VERT_PAD)));
+  return Math.min(1,Math.max(fitScale(),box.clientWidth<700?.7:.75));
+}
+function redraw(keep,anchor){
   var h=readHash(),id=(h.id&&D[h.id])?h.id:window.TREE_ROOT,mode=h.mode||'anc';
-  var gens=parseInt(h.gens||savedGens()||6,10);
+  var gens=generationDepth(h);
+  var vertical=layoutFor(h)==='vertical';
   [].forEach.call(document.querySelectorAll('.startchip'),function(b){b.classList.toggle('on',b.getAttribute('data-id')===id)});
   document.getElementById('who').value=id;document.getElementById('mode').value=mode;document.getElementById('gens').value=String(gens);
   var fv=document.getElementById('famview'),ts=document.getElementById('treeshell');
   document.body.classList.toggle('fam-mode',mode==='fam');
+  document.body.classList.toggle('vertical-mode',vertical&&mode!=='fam');
+  syncLayout(vertical);
   if(mode==='fam'){
+    cur=null;
     if(ts)ts.hidden=true;if(fv){fv.hidden=false;if(window.renderFamily)window.renderFamily(fv,id,parseInt(h.reach||'3',10))}
-    syncSeg(mode,gens);if(!keep)window.scrollTo(0,0);return;
+    syncSeg(mode);if(!keep)window.scrollTo(0,0);return;
   }
   if(fv)fv.hidden=true;if(ts)ts.hidden=false;
-  var sl=box.scrollLeft,st=box.scrollTop;
+  var sl=box.scrollLeft,st=box.scrollTop,old=anchor&&cur&&cur.pos[anchor];
   box.innerHTML='';
   if(!id){box.innerHTML='<p class="muted" style="padding:1rem">No people published yet.</p>';return}
-  cur=mode==='desc'?descendants(id,gens):pedigree(id,gens);
+  cur=vertical?verticalTree(id,gens,mode==='desc'):mode==='desc'?descendants(id,gens):pedigree(id,gens);
+  cur.gens=gens;
   box.appendChild(cur.svg);
-  syncSeg(mode,gens);
+  if(vertical)fitVerticalText(cur.svg);
+  document.getElementById('expall').textContent=vertical&&verticalShowAll&&
+    !Object.values(collapsed).includes(true)?'Collapse all':'Expand all';
+  syncSeg(mode);
   var lg=document.getElementById('legend');if(lg)lg.className='legend no-print mode-'+mode;
-  if(keep){applyScale();box.scrollLeft=sl;box.scrollTop=st}
-  else{scale=startScale();applyScale();box.scrollLeft=0;box.scrollTop=Math.max(0,cur.rootY*scale-box.clientHeight/2)}
+  var parentageKey=document.getElementById('parentage-key');
+  if(parentageKey)parentageKey.hidden=!cur.svg.querySelector('.parentage-disputed');
+  if(keep){
+    applyScale();
+    var next=anchor&&cur.pos[anchor];
+    box.scrollLeft=sl+(old&&next?(next.x-old.x)*scale:0);
+    box.scrollTop=st+(old&&next?(next.y-old.y)*scale:0);
+  }else{
+    scale=startScale();applyScale();
+    if(vertical){box.scrollLeft=Math.max(0,cur.rootX*scale-box.clientWidth/2);box.scrollTop=0}
+    else{box.scrollLeft=0;box.scrollTop=Math.max(0,cur.rootY*scale-box.clientHeight/2)}
+  }
+  positionLabels();
 }
-function syncSeg(mode,gens){
+function syncLayout(vertical){
+  document.querySelectorAll('[data-layout]').forEach(function(button){
+    button.setAttribute('aria-pressed',String(button.dataset.layout===(vertical?'vertical':'sideways')));
+  });
+  ['fprev','fnext'].forEach(function(id,i){
+    var button=document.getElementById(id);
+    button.textContent=vertical?(i?'↓':'↑'):(i?'›':'‹');
+    button.setAttribute('aria-label',i?'Next generation':'Previous generation');
+  });
+}
+function syncSeg(mode){
   [].forEach.call(document.querySelectorAll('#modeseg button'),function(b){b.classList.toggle('on',b.getAttribute('data-mode')===mode)});
-  [].forEach.call(document.querySelectorAll('#gensseg button'),function(b){b.classList.toggle('on',b.getAttribute('data-g')===String(gens))});
 }
 function snapTo(id,smooth){
   if(!cur)return;var p=cur.pos[id]||cur.pos[readHash().id]||{x:PAD,y:cur.rootY-H/2};
+  if(cur.vertical){
+    var isRoot=p.y===VERT_TOP;
+    box.scrollTo({left:(p.x+CARD_W/2)*scale-box.clientWidth/2,
+      top:isRoot?0:(p.y+CARD_H/2)*scale-box.clientHeight/2,behavior:smooth?'smooth':'auto'});
+    return;
+  }
   var l=Math.max(0,(p.x-PAD)*scale),t=Math.max(0,(p.y+H/2)*scale-box.clientHeight/2);
   box.scrollTo({left:l,top:t,behavior:smooth?'smooth':'auto'});
 }
-function stepCol(dir){box.scrollBy({left:dir*(W+GAPX)*scale,behavior:'smooth'})}
+function stepGeneration(dir){
+  if(!cur)return;
+  var step=dir*(cur.vertical?cur.step:W+GAPX)*scale;
+  box.scrollBy({left:cur.vertical?0:step,top:cur.vertical?step:0,behavior:'smooth'});
+}
 var sheetEl=document.getElementById('sheet');
 function sheet(id){
   if(!sheetEl)return;var p=D[id];
   var sp=span(p),bp=p.bpf?'Born: '+p.bpf+(p.bpt?' \u00b7 '+p.bpt:''):'Birth place unknown';
   var h=document.getElementById('sheetbody'),nm=nameParts(p);
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var par=[p.f,p.m].filter(Boolean).map(function(x){return esc(D[x].n.replace(/\s*\(born[^)]*\)/,''))}).join(' & ');
+  var par=[p.f,p.m].filter(Boolean).map(function(x){
+    return esc(D[x].n.replace(/\s*\(born[^)]*\)/,''))+(p.fatherDisputed&&x===p.f?' (disputed)':'');
+  }).join(' & ');
   h.innerHTML='<h3>'+esc(nm.main)+'</h3>'+(p.th?'<p class="th" lang="th">'+esc(p.th)+'</p>':'')+'<p class="muted">'+esc([sp,nm.born?'n\u00e9e '+nm.born:''].filter(Boolean).join(' \u00b7 '))+'</p><p>'+esc(bp)+'</p>'+(par?'<p class="muted small">Parents: '+par+'</p>':'')+
    (p.st?'<div class="sheetstory"><span class="badge '+({confirmed:'c-confirmed',probable:'c-probable'}[p.stc]||'c-lead')+'">'+esc(p.stc||'story')+'</span>'+esc(p.st)+'<br><a href="people/'+id+'.html#story">Read more</a></div>':'')+
    '<div class="sheetbtns"><a class="btn primary" href="people/'+id+'.html">Open page</a><button class="btn" data-a="go">Centre here</button><button class="btn" data-a="anc">Ancestors</button><button class="btn" data-a="desc">Descendants</button></div>';
@@ -237,16 +586,44 @@ function bind(){
   if(sheetEl)sheetEl.addEventListener('click',function(e){if(e.target===sheetEl)sheetEl.hidden=true});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetEl)sheetEl.hidden=true});
   [].forEach.call(document.querySelectorAll('#modeseg button'),function(b){b.addEventListener('click',function(){document.getElementById('mode').value=b.getAttribute('data-mode');go(document.getElementById('who').value)})});
-  [].forEach.call(document.querySelectorAll('#gensseg button'),function(b){b.addEventListener('click',function(){document.getElementById('gens').value=b.getAttribute('data-g');go(document.getElementById('who').value)})});
+  document.querySelectorAll('[data-layout]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var layout=button.dataset.layout;
+      try{localStorage.setItem('zt-layout',layout)}catch(e){}
+      if(sheetEl)sheetEl.hidden=true;
+      go(document.getElementById('who').value,layout);
+    });
+  });
   var fb=function(id,f){var e=document.getElementById(id);if(e)e.addEventListener('click',f)};
   fb('fzin',function(){setScale(scale*1.25)});fb('fzout',function(){setScale(scale/1.25)});fb('ffit',function(){setScale(fitScale())});
-  fb('fsnap',function(){snapTo(readHash().id||window.TREE_ROOT,true)});fb('fprev',function(){stepCol(-1)});fb('fnext',function(){stepCol(1)});
-  ['who','mode','gens'].forEach(function(i){document.getElementById(i).addEventListener('change',function(){go(document.getElementById('who').value)})});
-  window.addEventListener('hashchange',function(){if(location.hash&&!/(^|[#&])id=/.test(location.hash))return;collapsed={};redraw(false)});
+  fb('fsnap',function(){snapTo(readHash().id||window.TREE_ROOT,true)});fb('fprev',function(){stepGeneration(-1)});fb('fnext',function(){stepGeneration(1)});
+  ['who','mode'].forEach(function(i){document.getElementById(i).addEventListener('change',function(){go(document.getElementById('who').value)})});
+  document.getElementById('gens').addEventListener('change',function(event){
+    var depth=event.currentTarget.value;
+    try{localStorage.setItem(gensKey(),depth)}catch(e){}
+    go(document.getElementById('who').value,null,depth);
+  });
+  window.addEventListener('hashchange',function(){if(location.hash&&!/(^|[#&])id=/.test(location.hash))return;collapsed={};verticalShowAll=true;redraw(false)});
+  box.addEventListener('scroll',positionLabels,{passive:true});
+  var resizeTimer;
+  window.addEventListener('resize',function(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(function(){
+      if(!cur)return;
+      var id=document.getElementById('who').value;
+      var h=readHash();
+      if(cur.vertical!==(layoutFor(h)==='vertical')||cur.gens!==generationDepth(h))redraw(false);
+      else if(cur.vertical)redraw(true,id);
+    },100);
+  });
   var b=function(id,f){var e=document.getElementById(id);if(e)e.addEventListener('click',f)};
   b('zin',function(){setScale(scale*1.2)});b('zout',function(){setScale(scale/1.2)});
   b('zfit',function(){setScale(fitScale())});b('z100',function(){setScale(1)});
-  b('expall',function(){collapsed={};redraw(true)});
+  b('expall',function(){
+    verticalShowAll=!cur.vertical||!verticalShowAll||Object.values(collapsed).includes(true);
+    collapsed={};
+    redraw(true,document.getElementById('who').value);
+  });
   box.addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey){e.preventDefault();var r=box.getBoundingClientRect();setScale(scale*(e.deltaY<0?1.1:1/1.1),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
   // drag to pan with a mouse
   var drag=null;
@@ -261,7 +638,10 @@ function bind(){
   box.addEventListener('touchend',function(e){if(e.touches.length<2)pin=null});
   window.addEventListener('beforeprint',function(){});
 }
-if(D&&box){bind();redraw(false)}
+if(D&&box){
+  bind();redraw(false);
+  if(window.bindTreePoster)window.bindTreePoster(D,nameParts,span,genLabel,placeVerticalFamilies,CARD_W);
+}
 
 // ---------- offline places map (equirectangular, simplified outlines) ----------
 var LAND=[
