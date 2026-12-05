@@ -338,6 +338,7 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .thread-shadow { stroke: #0f1912; stroke-width: 5; opacity: .9 }
 .thread { stroke-width: 2.2 }
 .thread-unknown { opacity: .72; stroke-dasharray: 2 4 }
+.parentage-disputed { stroke-dasharray: 9 5 }
 .woven-sprig { opacity: .65 }
 .vertical-branch .branch-pill { fill: #263829; stroke-width: 1.1 }
 .vertical-branch .branch-text { fill: #f5e5bd; font: 700 11px var(--sans); pointer-events: none }

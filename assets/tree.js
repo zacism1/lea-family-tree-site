@@ -65,11 +65,15 @@ function more(L,id,x,cy,count,label){ // generation limit reached: jump to this 
   g.addEventListener('click',function(e){e.stopPropagation();go(id)});
   var t=el('title',{},g);t.textContent='Beyond the generations shown. Click to centre the tree on this person.';
 }
-function bracket(L,x,cy,ys,color,dir){ // elbow from node edge to several targets one column over
+function bracket(L,x,cy,ys,color,dir,disputed){ // elbow from node edge to several targets one column over
   var bx=x+(dir>0?W+GAPX/2:-GAPX/2),sx=x+(dir>0?W:0),tx=x+(dir>0?W+GAPX:-GAPX+0);
   var lo=Math.min.apply(0,ys.concat([cy])),hi=Math.max.apply(0,ys.concat([cy]));
   var d='M'+sx+' '+cy+'H'+bx+'M'+bx+' '+lo+'V'+hi;
-  ys.forEach(function(y){d+='M'+bx+' '+y+'H'+tx});
+  ys.forEach(function(y,i){
+    var edge='M'+bx+' '+y+'H'+tx;
+    if(disputed&&disputed[i])el('path',{class:'link parentage-disputed',d:edge,stroke:color},L.links);
+    else d+=edge;
+  });
   el('path',{class:'link',d:d,stroke:color||'#bba98c'},L.links);
   el('circle',{cx:bx,cy:cy,r:3,fill:color||'#bba98c'},L.links);
 }
@@ -124,7 +128,7 @@ function pedigree(root,gens){
       else{var gy=top+slot*ROWH+ROWH/2;slot++;ghost(L,PAD+(g+1)*(W+GAPX),gy,pr[1]+' not yet identified');ys.push(gy)}
     });
     cy=(ys[0]+ys[ys.length-1])/2;
-    bracket(L,x,cy,ys,g===0?'#a4492a':SIDE[side],1);
+    bracket(L,x,cy,ys,g===0?'#a4492a':SIDE[side],1,p.fatherDisputed?[true]:null);
     drawNode(L,id,x,cy-H/2,{root:g===0,color:g===0?'#a4492a':SIDE[side]});
     if(g===0)sibLine(L,id,x,cy);
     if(g>0)toggle(L,id,x+W,cy,'open',0,SIDE[side]);
@@ -157,7 +161,12 @@ function descendants(root,gens){
   function place(n){
     var x=PAD+n.g*(W+GAPX),cy,color=n.g===0?'#a4492a':KIDS[n.idx%KIDS.length];
     if(!n.kids.length){cy=TOP+PAD/2+slot*DR+DR/2-6;slot++}
-    else{var ys=n.kids.map(place);cy=(ys[0]+ys[ys.length-1])/2;bracket(L,x,cy,ys,color,1)}
+    else{
+      var ys=n.kids.map(place);
+      var disputed=n.kids.map(function(kid){return D[kid.id].fatherDisputed&&D[kid.id].f===n.id});
+      cy=(ys[0]+ys[ys.length-1])/2;
+      bracket(L,x,cy,ys,color,1,disputed);
+    }
     drawNode(L,n.id,x,cy-H/2,{root:n.g===0,color:color});
     var p=D[n.id];
     if(p.sp.length){var names=p.sp.map(function(s){return D[s]?D[s].n.replace(/\s*\(born[^)]*\)/,''):''}).filter(Boolean).join(' & ');
@@ -306,8 +315,10 @@ function verticalTree(root,gens,desc){
       var known=node.children.some(function(child){return child.id});
       weaveBranch(links,'M'+x+' '+start+'V'+split,node.color,!known);
       node.children.forEach(function(child){
+        var person=D[desc?child.id:node.id];
+        var disputed=person&&person.fatherDisputed&&person.f===(desc?node.id:child.id);
         weaveBranch(links,'M'+x+' '+split+'C'+x+' '+(split+9)+' '+child.cx+' '+(child.y-10)+' '+child.cx+' '+child.y,
-          child.color,!child.id);
+          child.color,!child.id,disputed);
       });
       if(known)drawSprig(links,x,start+FOLD_OFFSET,node.color);
     }
@@ -326,9 +337,10 @@ function verticalTree(root,gens,desc){
   return L;
 }
 
-function weaveBranch(links,d,color,unknown){
-  el('path',{class:'thread-shadow',d:d},links);
-  el('path',{class:'thread'+(unknown?' thread-unknown':''),d:d,stroke:color},links);
+function weaveBranch(links,d,color,unknown,disputed){
+  var mark=disputed?' parentage-disputed':'';
+  el('path',{class:'thread-shadow'+mark,d:d},links);
+  el('path',{class:'thread'+(unknown?' thread-unknown':'')+mark,d:d,stroke:color},links);
 }
 
 function drawSprig(links,x,y,color){
@@ -507,6 +519,8 @@ function redraw(keep,anchor){
     !Object.values(collapsed).includes(true)?'Collapse all':'Expand all';
   syncSeg(mode);
   var lg=document.getElementById('legend');if(lg)lg.className='legend no-print mode-'+mode;
+  var parentageKey=document.getElementById('parentage-key');
+  if(parentageKey)parentageKey.hidden=!cur.svg.querySelector('.parentage-disputed');
   if(keep){
     applyScale();
     var next=anchor&&cur.pos[anchor];
@@ -554,7 +568,9 @@ function sheet(id){
   var sp=span(p),bp=p.bpf?'Born: '+p.bpf+(p.bpt?' \u00b7 '+p.bpt:''):'Birth place unknown';
   var h=document.getElementById('sheetbody'),nm=nameParts(p);
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var par=[p.f,p.m].filter(Boolean).map(function(x){return esc(D[x].n.replace(/\s*\(born[^)]*\)/,''))}).join(' & ');
+  var par=[p.f,p.m].filter(Boolean).map(function(x){
+    return esc(D[x].n.replace(/\s*\(born[^)]*\)/,''))+(p.fatherDisputed&&x===p.f?' (disputed)':'');
+  }).join(' & ');
   h.innerHTML='<h3>'+esc(nm.main)+'</h3>'+(p.th?'<p class="th" lang="th">'+esc(p.th)+'</p>':'')+'<p class="muted">'+esc([sp,nm.born?'n\u00e9e '+nm.born:''].filter(Boolean).join(' \u00b7 '))+'</p><p>'+esc(bp)+'</p>'+(par?'<p class="muted small">Parents: '+par+'</p>':'')+
    (p.st?'<div class="sheetstory"><span class="badge '+({confirmed:'c-confirmed',probable:'c-probable'}[p.stc]||'c-lead')+'">'+esc(p.stc||'story')+'</span>'+esc(p.st)+'<br><a href="people/'+id+'.html#story">Read more</a></div>':'')+
    '<div class="sheetbtns"><a class="btn primary" href="people/'+id+'.html">Open page</a><button class="btn" data-a="go">Centre here</button><button class="btn" data-a="anc">Ancestors</button><button class="btn" data-a="desc">Descendants</button></div>';
