@@ -638,7 +638,10 @@ function bind(){
   box.addEventListener('touchend',function(e){if(e.touches.length<2)pin=null});
   window.addEventListener('beforeprint',function(){});
 }
-if(D&&box){bind();redraw(false)}
+if(D&&box){
+  bind();redraw(false);
+  if(window.bindTreePoster)window.bindTreePoster(D,nameParts,span,genLabel,placeVerticalFamilies,CARD_W);
+}
 
 // ---------- offline places map (equirectangular, simplified outlines) ----------
 var LAND=[
