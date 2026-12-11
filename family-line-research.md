@@ -1,6 +1,6 @@
 # Family lines and evidence
 
-Updated 5 December 2026. [Passenger images and linked profiles](https://zacism1.github.io/lea-family-tree-site/evidence.html).
+Updated 11 December 2026. [Passenger images and linked profiles](https://zacism1.github.io/lea-family-tree-site/evidence.html).
 
 ## Other family routes into the 1600s
 
@@ -13,6 +13,14 @@ Sophia Adams’s mother was Anne Teague. Both parties to the 1782 marriage were 
 There were at least two local boys called Thomas who could have grown up to marry in 1760. Thomas, baptised 16 June 1734, was the son of William and Martha. William Teague had married Martha Thomas at Redruth on 28 August 1731. Another Thomas, baptised 20 November 1742, was the son of Thomas and Honor. He would have been about 17 at the wedding if baptised in infancy. The 1753 burial of a Thomas belongs to Jane’s child and does not resolve the choice. [1734 baptism](https://www.cornwall-opc-database.org/search-database/more-info/?t=baptisms&id=4509893) · [1731 marriage](https://www.cornwall-opc-database.org/search-database/more-info/?t=marriages&id=1261533) · [1742 baptism](https://www.cornwall-opc-database.org/search-database/more-info/?t=baptisms&id=4510682) · [1753 burial](https://www.cornwall-opc-database.org/search-database/more-info/?t=burials&id=2632245)
 
 The earlier register gives two more ways to test the 1734 household. William Teage, son of Thomas and Ulalia, was baptised on 28 December 1708. William, son of William and Mary, was baptised on 14 September 1684. A William was buried in April 1708, before the December baptism, and the burial omits his age and family. Redruth also records Thomas, son of William, on 23 January in the register year 1673 (Exeter bishop’s transcript, film 5750141, image 23). Connecting that Thomas to Ulalia, or either William to Martha, still requires evidence identifying the adult. [1708 baptism](https://www.cornwall-opc-database.org/search-database/more-info/?t=baptisms&id=4551964) · [1684 baptism](https://www.cornwall-opc-database.org/search-database/more-info/?t=baptisms&id=4886693) · [April burial](https://www.cornwall-opc-database.org/search-database/more-info/?t=burials&id=3540824) · [1673 entry and image reference](https://www.cornwall-opc-database.org/search-database/more-info/?t=baptisms&id=6578725)
+
+### William Bastian’s 1761 probate
+
+The Archdeaconry of Cornwall filed an **administration bond** for **William Bastian of Redruth**, reference **AP/B/4101**. The endorsement dated **13 March 1761** records that William died intestate and that administration was granted to **Henry Bastian, his son**. The probate papers leave Honor unnamed. [Endorsement, film 2276053, image 1502](https://www.familysearch.org/ark:/61903/3:1:S3HY-XSM9-N9K?view=explore) · [Bond, image 1505](https://www.familysearch.org/ark:/61903/3:1:S3HY-XSM9-Z79?view=explore)
+
+In Gwennap on **6 August 1726**, **William and Joan Bastian** baptised a son **Henry**. The parish transcription gives their residence as St Agnes. In Redruth in **1755**, a **William Bastian** witnessed **Henry Bastian’s marriage to Jane Trathen**. Five years later, a **Henry Bastian** witnessed **Honor Bastion’s marriage to Thomas Teague** there. These are records to compare for the identities of the men. Honor’s relationship to William and Henry remains open. [Henry’s baptism](https://www.cornwall-opc-database.org/search-database/more-info/?t=baptisms&id=6143123) · [1755 marriage and witnesses](https://www.cornwall-opc-database.org/search-database/more-info/?t=marriages&id=1261999) · [1760 marriage and witnesses](https://www.cornwall-opc-database.org/search-database/more-info/?t=marriages&id=1262092)
+
+The Redruth indexes give **Honor Bastard** and **Henr. Bastard** for **30 May 1726**, both with parents **John and Christian**. The original pages could show whether these are separate entries or two readings of one name. A **1754 burial for Honour Bastard** in Redruth gives neither age nor relatives, so it is another record to resolve before identifying the 1760 bride. [Parish register index](https://www.cornwall-opc-database.org/search-database/more-info/?t=baptisms&id=7951417) · [Bishop’s transcript index](https://www.cornwall-opc-database.org/search-database/more-info/?t=baptisms&id=6572730) · [1754 burial](https://www.cornwall-opc-database.org/search-database/more-info/?t=burials&id=4988842)
 
 ### Polly Buller and the two Port Isaac wills
 
