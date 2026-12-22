@@ -15,7 +15,7 @@ var collapsed={},scale=1,cur=null,verticalShowAll=true;
 var phone=window.matchMedia('(max-width: 760px)');
 function coarse(){return (window.matchMedia&&matchMedia('(pointer:coarse)').matches)||window.innerWidth<700} // cur = {svg,w,h,rootY}
 
-function span(p){if(p.l)return 'living';if(!p.b&&!p.d)return '';return (p.bx&&p.b?'c. ':'')+(p.b||'?')+'\u2013'+(p.d||'?')}
+function span(p){if(p.l)return p.lp?'possibly living':'living';if(!p.b&&!p.d)return '';return (p.bx&&p.b?'c. ':'')+(p.b||'?')+'\u2013'+(p.d||'?')}
 function nameParts(p){var m=/^(.*?)\s*\(born ([^)]*)\)\s*$/.exec(p.n);return m?{main:m[1],born:m[2]}:{main:p.n,born:''}}
 function ancCount(id,seen){seen=seen||{};var p=D[id],n=0;[p.f,p.m].forEach(function(x){if(x&&!seen[x]){seen[x]=1;n+=1+ancCount(x,seen)}});return n}
 function descCount(id,seen){seen=seen||{};var n=0;D[id].c.forEach(function(x){if(!seen[x]){seen[x]=1;n+=1+descCount(x,seen)}});return n}

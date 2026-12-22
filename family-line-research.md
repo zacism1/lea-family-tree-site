@@ -1,6 +1,54 @@
 # Family lines and evidence
 
-Updated 11 December 2026. [Passenger images and linked profiles](https://zacism1.github.io/lea-family-tree-site/evidence.html).
+Updated 22 December 2026. [Passenger images and linked profiles](https://zacism1.github.io/lea-family-tree-site/evidence.html).
+
+## Ada Elizabeth Lea and her ten siblings
+
+[Read the three original notices and registration references](evidence.html#ada-lambe). [Alfred’s notice](https://trove.nla.gov.au/newspaper/article/74634398) names Ada among ten siblings. [Nora’s notice](https://trove.nla.gov.au/newspaper/article/74145188) and [James’s notice](https://trove.nla.gov.au/newspaper/article/48875656) each give seven sons and four daughters. The birth index names the father. The 1890 entry for May Ryan remains a possible match for Nora Marie.
+
+- 1891 [James Charles Lambe](people/P0304.html) (Jim), [Adelaide 474/416](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1893 [Robert Harry Lambe](people/P0305.html) (Bob), [Adelaide 534/108](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1895 [George Morris Lambe](people/P0306.html) (George), [Norwood 574/2](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1897 [Alfred John Lambe](people/P0307.html) (Curly), [Norwood 614/327](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1899 [Adelaide May Owers (born Lambe)](people/P0098.html) (Addie), [Norwood 652/240](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1902 [Ada Elizabeth Lea (born Lambe)](people/P0051.html) (Ada), [Norwood 702/358](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1904 [Arthur Albert Lambe](people/P0099.html) (Bert), [Norwood 734/299](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lamb&collection_id=birth&Father=James+Henry)
+- 1906 [Nellie Doreen Salotti (born Lambe)](people/P0308.html) (Nell), [Norwood 770/154](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1908 [Edward Henry Lambe](people/P0100.html) (Ted), [Norwood 812/365](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1911 [Lilly Marie Long (born Lambe)](people/P0309.html) (Doll), [Norwood 864/83](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+- 1913 [William Thomas Lambe](people/P0310.html) (Bill), [Norwood 914/384](https://www.genealogysa.org.au/index.php?option=com_gsa&view=gsa&layout=essearch&Itemid=193&Surname=Lambe&collection_id=birth&Father=James+Henry)
+
+## Recent generations and cousin branches
+
+Family notices, parish marriage entries and a Norseman wedding report carry several branches forward. Dates below identify the records. A name in an older notice does not establish whether that person is living today.
+
+### Robin and Barbara’s three children
+
+The Norseman-Esperance News of 20 June 1957 identifies [Robin James Lea](people/P0290.html) as best man for his brother [Edward John Lea](people/P0044.html). The Methodist register records the witness as R. J. Lea. The Dundas marriage index names Robin James Lea and Barbara Elizabeth Coles in entry 24 of 1961. [Read the Norseman wedding report](https://trove.nla.gov.au/newspaper/article/258665323) · [View the original newspaper page](https://trove.nla.gov.au/newspaper/page/28833698) · [Norseman Methodist register transcription](https://www.outbackfamilyhistory.com.au/records/record.php?record_id=913&town=Norseman) · [Reverse WA Marriage Lookup](https://www.wamarriage.info/).
+
+Both sides of the family name the same three children. [Barbara Elizabeth Lea (born Coles)](people/P0291.html)’s 2017 notice names Deb, Peter and Alan. Robin’s 2020 notice calls [Deborah](people/P0292.html), [Peter](people/P0293.html) and [Alan](people/P0294.html) his children and separately identifies their partners. They are first cousins of Zac’s father, Roderick, and first cousins once removed of Zac. Their profiles use the given names attested in the notices. [Barbara’s family and guestbook notices](https://www.legacy.com/us/obituaries/legacyremembers/barbara-lea-obituary?id=43788960) · [Robin’s family notice](https://www.westannouncements.com.au/browse/obituaries/view/lea-robin) · [Robin’s printed notice](https://www.thewestclassifieds.com.au/storage/listing/MvbmZmyAdY/4194819_20200114154138_000%2B4194819.jpg).
+
+Barbara’s notice names six grandchildren. Robin’s counts nine. Neither gives the parent of each grandchild. The family also names Renate as Robin’s wife at his death. [Barbara’s family and guestbook notices](https://www.legacy.com/us/obituaries/legacyremembers/barbara-lea-obituary?id=43788960) · [Robin’s family notice](https://www.westannouncements.com.au/browse/obituaries/view/lea-robin).
+
+John’s own family notice names fourteen grandchildren. Seven names still await a link to one of his children. The names are Tom, Andrew, Julieanne, Ben, Paul, Juanita and Robert-John. They belong to John’s branch. [John’s printed family notice](https://www.thewestclassifieds.com.au/storage/listing/4zbqYqPkbp/4538737_20211109134550_000%2B4538737.jpg).
+
+### June Zadow and the Hanson family
+
+The same wedding report identifies June as the bride’s sister and bridesmaid. The witness is J. M. Zadow in the register. The Dundas marriage index pairs [June Maureen Hanson (born Zadow)](people/P0295.html) with [Edward Rasmus Hanson](people/P0296.html) in entry 11 of 1958. His notices use Rasmus where the index has Rasmas. [Read the Norseman wedding report](https://trove.nla.gov.au/newspaper/article/258665323) · [Norseman Methodist register transcription](https://www.outbackfamilyhistory.com.au/records/record.php?record_id=913&town=Norseman) · [Reverse WA Marriage Lookup](https://www.wamarriage.info/).
+
+Edward’s 2015 family notices name [Mark](people/P0297.html), [Patricia](people/P0298.html) (Trish) and [Greg](people/P0299.html) as his children. They also name his wife Heather and distinguish his stepchildren. A record naming the children’s mother would establish whether Zac and these children share the Zadow grandparents. Only their father is linked in the tree. [Edward’s family notices](https://www.legacy.com/us/obituaries/legacyremembers/edward-hanson-obituary?id=44126092) · [Hanson funeral notice](https://www.westannouncements.com.au/browse/funeral-notices/view/hanson-edward-1).
+
+### Graham’s brother Thomas Edward Goldsworthy
+
+The St Paul’s Presbyterian marriage transcription in Kalgoorlie names [Thomas Edward Goldsworthy](people/P0300.html) as the son of [Stanley Goldsworthy](people/P0181.html) and [Nora Goldsworthy (born Bartel)](people/P0182.html), spelled Bartell in this entry. His parents also appear together in their Beechworth wedding report. The companion bride entry identifies [Maxine Beverley Schoppe](people/P0301.html). This places Thomas as [Graham Goldsworthy](people/P0005.html)’s brother and Zac’s great-uncle. A source naming children of Thomas and Maxine is still needed. [Thomas’s groom entry](https://outbackfamilyhistory.com.au/records/record.php?record_id=381) · [Maxine’s bride entry](https://outbackfamilyhistory.com.au/records/record.php?record_id=369) · [Stanley and Nora’s Beechworth wedding report](https://trove.nla.gov.au/newspaper/article/268228688).
+
+### Two Eeles families with descendants
+
+Zac identified [Jeffrey Leonard Eeles](people/P0274.html) as the brother of Dianne, Leanne and Jennifer. Jeff’s family notice describes him as a father and leaves his children unnamed. Joan’s exhibition account identifies Sarah-Jayne Eeles as her granddaughter. Seesaw identifies her as the author of the 130 Women book and published her own reporting on the Goldfields Repertory Club on 13 July 2026. The exhibition account leaves open which of Joan’s children is Sarah-Jayne’s parent. [Author biography](https://www.seesawmag.com.au/2026/01/feature-radical-futures-for-regional-wa) · [Sarah-Jayne’s July 2026 article](https://www.seesawmag.com.au/2026/07/spotlight-funding-love-for-sports-stadiums-but-not-community-theatres). [Jeff’s family notice](https://www.westannouncements.com.au/browse/obituaries/view/eeles-jeffrey?set=obituaries-today) · [Joan’s 130 Women exhibition account](https://www.youtube.com/watch?v=Xcy2iu_okdw&t=270s).
+
+On the older Northam branch, Len’s brother [Thomas Gifford Eeles](people/P0011.html) and [Patricia Mavis Eeles (born Monger)](people/P0302.html) appear in the WA marriage index as Thomas G Eeles and Patricia M Monger, Northam entry 148 of 1950. The cemetery transcription gives Thomas’s death as 14 November 2009. Pat’s 2017 memorial counts nine children, 25 grandchildren and 33 great-grandchildren. [Reverse WA Marriage Lookup](https://www.wamarriage.info/) · [Northam cemetery transcription](https://ozburials.com/CemsWA/Northam/northam.htm) · [Pat’s memorial for Thomas](https://www.westannouncements.com.au/browse/in-memoriam/view/eeles-thomas).
+
+Patricia’s 2023 notice mentions great-great-grandchildren. Its nine family groups include paired names without individually identifying every child and partner. Their original wording is available in the printed notice. [Patricia’s death notice](https://www.westannouncements.com.au/browse/obituaries/view/eeles-patricia) · [Patricia’s printed family notice](https://www.thewestclassifieds.com.au/storage/listing/JxboVNLjag/4740734_20230324112912_000%2B4740734.jpg).
 
 ## Other family routes into the 1600s
 

@@ -33,7 +33,7 @@ function rlabel(root,x,best){
   var half=false;if(b[0]===1&&b[1]===1){var rp=parents(root),xp=parents(x);half=false}
   return lab(b[0],b[1],D[x].s,half);
 }
-function span(p){if(p.l)return 'living';if(!p.b&&!p.d)return '';return (p.b||'?')+'\u2013'+(p.d||'?')}
+function span(p){if(p.l)return p.lp?'possibly living':'living';if(!p.b&&!p.d)return '';return (p.b||'?')+'\u2013'+(p.d||'?')}
 function plain(n){return n.replace(/\s*\(born[^)]*\)/,'')}
 var ZR=window.TREE_ROOT,ZM=null;
 function go(id,reach){
