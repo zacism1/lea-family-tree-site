@@ -2,6 +2,21 @@
 
 Updated 22 December 2026. [Passenger images and linked profiles](https://zacism1.github.io/lea-family-tree-site/evidence.html).
 
+## Descendants of Ada’s siblings
+
+The records name 13 nieces and nephews of Ada Elizabeth Lea across five families. One of them, Jim, has a probable full name. The next generation includes a great-niece, Heather Jean, and a great-nephew, Jeffrey Wayne. [Read the notices and registration references](evidence.html#lambe-descendants).
+
+- [James Charles Lambe](evidence.html#lambe-304) — shared tribute, children unassigned
+- [Robert Harry Lambe](evidence.html#lambe-305) — Kevin Robert and Jeffrey. Kevin and Jean Armstrong had Heather Jean.
+- [George Morris Lambe](evidence.html#lambe-306) — Morris named in the 1955 notice.
+- [Alfred John Lambe](evidence.html#lambe-307) — no named child in the sibling notice.
+- [Adelaide May Owers (born Lambe)](evidence.html#lambe-98) — Vi and Jim. James Clarence is probable, Nellie Doris remains a candidate only.
+- [Arthur Albert Lambe](evidence.html#lambe-99) — Albert Malcolm and Raymond John, with two more likely. Albert Malcolm and Dawn June Jeffries had Jeffrey Wayne.
+- [Nellie Doreen Salotti (born Lambe)](evidence.html#lambe-308) — children mentioned with Nell and Mick in 1937, names unknown.
+- [Edward Henry Lambe](evidence.html#lambe-100) — the Sydney Ted, Joyce and Janice link needs proof.
+- [Lilly Marie Long (born Lambe)](evidence.html#lambe-309) — Raymond Leonard, Florence, Lorna, Brian, Ruth and Roger.
+- [William Thomas Lambe](evidence.html#lambe-310) — Violet Greatbatch identified as spouse. No child assigned.
+
 ## Ada Elizabeth Lea and her ten siblings
 
 [Read the three original notices and registration references](evidence.html#ada-lambe). [Alfred’s notice](https://trove.nla.gov.au/newspaper/article/74634398) names Ada among ten siblings. [Nora’s notice](https://trove.nla.gov.au/newspaper/article/74145188) and [James’s notice](https://trove.nla.gov.au/newspaper/article/48875656) each give seven sons and four daughters. The birth index names the father. The 1890 entry for May Ryan remains a possible match for Nora Marie.
