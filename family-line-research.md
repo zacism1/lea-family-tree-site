@@ -53,9 +53,13 @@ The same wedding report identifies June as the bride’s sister and bridesmaid. 
 
 Edward’s 2015 family notices name [Mark](people/P0297.html), [Patricia](people/P0298.html) (Trish) and [Greg](people/P0299.html) as his children. They also name his wife Heather and distinguish his stepchildren. A record naming the children’s mother would establish whether Zac and these children share the Zadow grandparents. Only their father is linked in the tree. [Edward’s family notices](https://www.legacy.com/us/obituaries/legacyremembers/edward-hanson-obituary?id=44126092) · [Hanson funeral notice](https://www.westannouncements.com.au/browse/funeral-notices/view/hanson-edward-1).
 
-### Graham’s brother Thomas Edward Goldsworthy
+### Graham Goldsworthy’s siblings
 
 The St Paul’s Presbyterian marriage transcription in Kalgoorlie names [Thomas Edward Goldsworthy](people/P0300.html) as the son of [Stanley Goldsworthy](people/P0181.html) and [Nora Goldsworthy (born Bartel)](people/P0182.html), spelled Bartell in this entry. His parents also appear together in their Beechworth wedding report. The companion bride entry identifies [Maxine Beverley Schoppe](people/P0301.html). This places Thomas as [Graham Goldsworthy](people/P0005.html)’s brother and Zac’s great-uncle. A source naming children of Thomas and Maxine is still needed. [Thomas’s groom entry](https://outbackfamilyhistory.com.au/records/record.php?record_id=381) · [Maxine’s bride entry](https://outbackfamilyhistory.com.au/records/record.php?record_id=369) · [Stanley and Nora’s Beechworth wedding report](https://trove.nla.gov.au/newspaper/article/268228688).
+
+Zac confirmed Graham as Joanne’s father. The [family evidence](evidence.html#goldsworthy-cousins) distinguishes Thomas’s current status (unknown) from the likely match for Maxine in the [Goldfields Crematorium register](https://www.kbcb.wa.gov.au/search/browse.php?cemetery=Goldfields+Crematorium&s=1000&np=8#store-top) on 13 February 2018.
+
+**John Stanley Goldsworthy (1943–2008) is a possible brother only.** [East Coolgardie 15/1965](https://www.wamarriage.info/) pairs him with Elizabeth Bertha Hewitt. [Nora’s cemetery entry](https://acb.wa.gov.au/allambie-park/search-results/?formid=public-view&dbtable=deaths&no=5830) gives John Goldsworthy as holder of grant 3088, without stating kinship or middle name. The [Ryerson Index](https://ryersonindex.org/search.php) identifies the Albany Advertiser issues to examine in the [Albany History Collection](https://library.albany.wa.gov.au/programs-collections/history-great-southern-kaartdijin-biddi-albany/history-great-southern-kaartdijin-biddi-albany.aspx) for Nora (1 July 2008), John Stanley (20 November 2008) and John (25 November 2008). No parent link has been assigned to John.
 
 ### Two Eeles families with descendants
 
