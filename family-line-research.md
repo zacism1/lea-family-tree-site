@@ -2,6 +2,88 @@
 
 Updated 22 December 2026. [Passenger images and linked profiles](https://zacism1.github.io/lea-family-tree-site/evidence.html).
 
+## Relatives named in family records
+
+### Jack and Karna’s household
+
+[Jack Stidworthy](people/P0030.html), [Karna Stidworthy (born Gibson)](people/P0031.html), [Joan Ellen Eeles (born Stidworthy)](people/P0008.html), [Raymond Edward Stidworthy](people/P0032.html), [Nita Doreen Stidworthy](people/P0033.html), [Denis William Stidworthy](people/P0043.html), [Lucy Rose Stidworthy](people/P0353.html), [Gerald Stidworthy](people/P0354.html), [Elaine Stidworthy](people/P0355.html), [Infant son Stidworthy](people/P0356.html), [Roma Amy Saddington](people/P0357.html), [James Walter Cameron](people/P0358.html), [Walter Henry Saddington](people/P0359.html), [May Skinner](people/P0360.html)
+
+Jack Stidworthy and Karna Gibson had seven named children and a stillborn son. Lucy Rose’s birth entry (100224/1923) uses John for Jack. The [family birth notice](https://trove.nla.gov.au/newspaper/article/44761577) uses Jack. The [Wiluna burial record 4328](https://www.outbackgraves.org/burial-records/person/6545) and death registration 4500025/1942 identify their infant son.
+
+The [Kalgoorlie marriage transcriptions](https://outbackfamilyhistory.com.au/records/record.php?record_id=369&subcategory=Marriages) connect Gerald and Elaine to Jack and Karna. Elaine’s entry spells her mother’s name Karma. Gerald married Roma Amy Saddington, whose entry names Walter Henry Saddington and May Skinner. A witness signed as Leonard George Eeles. Joan’s husband and his father shared that name, so the witness remains unassigned. Elaine married James Walter Cameron.
+
+### A granddaughter identified in Joan’s story
+
+[Joan Ellen Eeles (born Stidworthy)](people/P0008.html), [Sarah-Jayne Eeles](people/P0361.html)
+
+The [130 Women exhibition account](https://www.youtube.com/watch?v=Xcy2iu_okdw&t=270s) identifies Sarah-Jayne as Joan’s granddaughter. The parent between them remains open.
+
+### The Adams household at Port Isaac
+
+[John Adams](people/P0248.html), [Mary Buller](people/P0249.html), [Francis Adams](people/P0362.html), [Mary Ann Adams](people/P0363.html), [Edwin Adams](people/P0364.html), [Henry Adams](people/P0365.html), [Elizabeth Adams](people/P0366.html)
+
+Francis and Mary Ann were baptised at St Endellion on 13 April 1805 and 7 May 1809. Their father’s will names them both and identifies Edwin as Mary Ann’s son. His baptism on 17 December 1833 names her. The [1851 census · piece 1904, folio 624, page 28](https://www.freecen.org.uk/search_records/5a1433c6f4040b9d6e20e272) places the three with their widowed mother or grandmother, Mary. The census calls Elizabeth a granddaughter but does not identify her parent.
+
+Trevan calls Henry the brother of John Adams. The 1796 Buller will points to a different Mary for the 1771 baptism. Mary Adams’s parents remain unidentified. [Read the wills, baptisms and local history](evidence.html#long-buller).
+
+### The Slopers and Crafters in Gravesend
+
+[John Crafts Crafter](people/P0258.html), [Martha Crafter (born Sloper)](people/P0367.html), [Alice Nightingale (born Crafter)](people/P0368.html), [John Sloper](people/P0369.html), [Alice Sloper](people/P0370.html), [John Nightingale](people/P0371.html)
+
+The family monument names Martha as the wife of John Crafter and daughter of John and Alice Sloper. Martha died on 17 January 1815. Her father, a pipe maker, left his Bath Street home to his granddaughter Alice Crafter after his wife’s death. The inscription also identifies Alice’s husband, John Nightingale. The match to John Crafts Crafter, a widower at his later marriage, remains probable.
+
+[St George’s, Gravesend, inscription 51 and the will of John Sloper](https://www.kentarchaeology.org.uk/html/records/monumental-inscriptions/st-george-gravesend).
+
+### Two daughters in Johann’s will
+
+[Johann Ludwig Zadow](people/P0139.html), [Susanna Zadow](people/P0372.html), [Justine Zadow](people/P0373.html)
+
+The translated will of Johann Zadow names daughters Susanna and Justine. The grant dates his death to 30 March 1884 at Summerfield. The two new links show the father alone. The wording available here does not establish their mother.
+
+[Zadow probate · file 7195, folios 238–239](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSJ8-V49R?view=explore).
+
+## Leonard’s nieces and nephews
+
+Eight probable nieces and nephews of [Leonard George Eeles](people/P0009.html) appear in three families. His nephew Derrick’s marriage leads to two more children in the next generation. These are probable family links. The birth indexes give the mother’s maiden surname, but do not name both parents. A birth certificate or household record could settle each link.
+
+### Stanley and Nellie in Woolwich
+
+[Stanley Gifford Eeles](people/P0014.html) and [Nellie Jane Eeles (born Rowden)](people/P0338.html) · Probable children — [Derrick George William Eeles](people/P0342.html), [John S Eeles](people/P0343.html).
+
+The Blean marriage of Stanley G Eeles and Nellie J Rowden (September quarter 1921, 2a/2487) is the only matching Eeles–Rowden marriage found in 1912–1940. Two Woolwich births give Rowden as the mother’s surname (1d/1986 and 1d/1786). [Ancestry’s compiled profile for Derrick](https://www.ancestry.mx/genealogy/records/derrick-george-william-eeles-24-1x4dsl3) names both parents. John’s second name remains an initial. A different John S Eeles was registered in Edmonton with a different mother’s surname.
+
+FreeBMD · [Eeles / Rowden marriages](https://www.freebmd.org.uk/cgi/search.pl?type=Marriages&surname=Eeles&s_surname=Rowden&start=1912&end=1940) · [Eeles / Rowden births](https://www.freebmd.org.uk/cgi/search.pl?type=Births&surname=Eeles&s_surname=Rowden&start=1921&end=1931). Select Find to run each search.
+
+### Dora and George in Sheppey
+
+[George Evans](people/P0339.html) and [Dora Florence Evans (born Eeles)](people/P0016.html) · Probable children — [George Evans](people/P0344.html).
+
+George Evans and Dora F Eeles married in Sheppey (September quarter 1922, 2a/2655). An Evans birth with mother’s surname Eeles followed in the same district the next year (2a/1747). The other Evans–Eeles marriage in the search paired Bessie Evans with William Eeles. Two later Surrey births need a separate link to Dora before placement.
+
+FreeBMD · [Evans / Eeles marriages](https://www.freebmd.org.uk/cgi/search.pl?type=Marriages&surname=Evans&s_surname=Eeles&start=1912&end=1945) · [Evans / Eeles births](https://www.freebmd.org.uk/cgi/search.pl?type=Births&surname=Evans&s_surname=Eeles&start=1922&end=1940). Select Find to run each search.
+
+### Marjorie and Clifford in Essex and Surrey
+
+[Clifford Wilsher](people/P0341.html) and [Marjorie Emma Wilsher (born Eeles)](people/P0019.html) · Probable children — [Antony Wilsher](people/P0345.html), [Joan Wilsher](people/P0346.html), [Eric Wilsher](people/P0347.html), [Geoffrey Wilsher](people/P0348.html), [Susan Wilsher](people/P0349.html).
+
+Clifford Wilsher and Marjorie E Eeles married in Romford (June quarter 1931, 4a/1242). Only one Wilsher–Eeles marriage appeared in 1912–1955. Five births with that surname pair occur in Mutford, Romford and Surrey (4a/1627, 4a/624, 4a/815, 2a/829 and 2a/430). Romford matches the marriage district. Mutford also fits Clifford’s probable birth registration. The Surrey links are less secure.
+
+FreeBMD · [Wilsher / Eeles marriages](https://www.freebmd.org.uk/cgi/search.pl?type=Marriages&surname=Wilsher&s_surname=Eeles&start=1912&end=1955) · [Wilsher / Eeles births](https://www.freebmd.org.uk/cgi/search.pl?type=Births&surname=Wilsher&s_surname=Eeles&start=1931&end=1950). Select Find to run each search.
+
+### Derrick and Edna in West Ham
+
+[Derrick George William Eeles](people/P0342.html) and [Edna Margaret Eeles (born King)](people/P0350.html) · Probable children — [Susan M Eeles](people/P0351.html), [Jonathan Eeles](people/P0352.html).
+
+Derrick G W Eeles and Edna M King appear in both directions on the same West Ham marriage page (September quarter 1947, 5a/1976). Two Eeles births with mother’s surname King were registered there (5a/920 and 5a/634). The other Eeles–King marriage in the search has the surnames reversed. [Ancestry’s compiled profile for Derrick](https://www.ancestry.mx/genealogy/records/derrick-george-william-eeles-24-1x4dsl3) gives the couple’s full names and life years. Those years remain provisional.
+
+FreeBMD · [Eeles / King marriages](https://www.freebmd.org.uk/cgi/search.pl?type=Marriages&surname=Eeles&s_surname=King&start=1930&end=1970) · [Eeles / King births](https://www.freebmd.org.uk/cgi/search.pl?type=Births&surname=Eeles&s_surname=King&start=1946&end=1972). Select Find to run each search.
+
+### A medal in the family?
+
+On 12 June 1947, the King’s Birthday Honours listed RAF Sergeant Derrick George William Eeles, service number 574080, for the British Empire Medal (Military Division). The full name matches. The list gives no relatives, so the identification remains probable. See the award heading on [page 2597](https://www.thegazette.co.uk/London/issue/37977/supplement/2597/data.pdf) and the entry on [page 2599](https://www.thegazette.co.uk/London/issue/37977/supplement/2599/data.pdf) of The London Gazette.
+
+[Explore the descendants of George Eeles](index.html#id=P0012&mode=desc) · [Follow Derrick’s connection to Zac](index.html#id=P0342&mode=fam&path=1)
+
 ## Leonard George Eeles and his six probable siblings
 
 [Leonard George Eeles](people/P0009.html) was born on 30 July 1898 in Shirehampton. He appears to have had one older brother, four younger sisters and one younger brother. His son [Leonard George Eeles](people/P0007.html) was born in Western Australia in 1923.
@@ -38,7 +120,7 @@ Check the records · [FreeBMD birth search](https://www.freebmd.org.uk/cgi/searc
 
 **Kathleen Ada Lampard (born Eeles)** · Harry Ewart Lampard is a possible match. His birth was registered in Guildford in the September quarter of 1889 (2a/76). A Surrey South Western death entry in the September quarter of 1977 (17/1329) gives 7 July 1889 as his birth date. A Royal Engineers medal card names a sapper of that name, number 253797. We need a record linking Kathleen to Harry’s full name before assigning either record to her husband.
 
-**Marjorie Emma Wilsher (born Eeles)** · A Clifford Wilsher born on 30 December 1899 died in the Cambridge district in the December quarter of 1981 (9/710). His birth fits the March quarter of 1900 in Mutford (4a/1111). Five Wilsher births with mother’s surname Eeles appear in Mutford, Romford and Surrey from 1931 to 1943 (4a/1627, 4a/624, 4a/815, 2a/829 and 2a/430). These are leads for this couple.
+**Marjorie Emma Wilsher (born Eeles)** · A Clifford Wilsher born on 30 December 1899 died in the Cambridge district in the December quarter of 1981 (9/710). His birth fits the March quarter of 1900 in Mutford (4a/1111). Five Wilsher births with mother’s surname Eeles appear in Mutford, Romford and Surrey from 1931 to 1943 (4a/1627, 4a/624, 4a/815, 2a/829 and 2a/430). These links are now on the tree as probable.
 
 ## Descendants of Ada’s siblings
 

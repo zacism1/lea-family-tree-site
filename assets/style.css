@@ -401,3 +401,16 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 
 .timeline li.altev{background:#fff7e3;border-left:3px dashed #d9a441;padding-left:.5rem}.badge.c-alt{background:#fff1cc;color:#7a5410;border:1px dashed #d9a441}.tag.hy{background:#fff1cc;color:#7a5410;border:1px dashed #d9a441}.hypobox{background:#fff7e3;border:1px dashed #d9a441;border-left:5px solid #d9a441;border-radius:10px;padding:.6rem 1rem;margin:.6rem 0}
 .node.hypo .card{stroke-dasharray:5 3;stroke:#d9a441;fill:#fffaf0}
+
+
+/* Relationship trail in Family view */
+.kinpath{margin:.75rem 0 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--paper);padding:.65rem 1rem;overflow-wrap:anywhere}
+.kinpath summary{font:600 .93rem/1.5 var(--sans);color:var(--clay);cursor:pointer}
+.kinpath ol{padding:0;list-style:none;border-left:2px solid var(--line);margin:.6rem 0 .8rem .35rem}
+.kinpath li{position:relative;padding:.32rem 0 .32rem 1rem;line-height:1.45}
+.kinpath li:before{content:"";position:absolute;left:-.35rem;top:.8rem;width:.56rem;height:.56rem;background:var(--olive);border-radius:50%;box-shadow:0 0 0 3px var(--paper)}
+.kinpath .kinrole{font:600 .78rem/1.6 var(--sans);color:var(--clay);display:inline-block;min-width:4rem}
+.kinpath p{margin:.55rem 0}.kinpath .badge{margin-left:.25rem}.kinpath button{white-space:normal;max-width:100%}
+@media(max-width:520px){.kinpath{padding:.6rem .75rem}.kinpath .kinrole{display:block}.kinpath li:before{top:.65rem}}
+
+@media(max-width:980px){.phead .actions a.btn:last-child{display:inline-flex}}

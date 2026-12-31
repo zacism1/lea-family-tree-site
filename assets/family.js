@@ -36,6 +36,91 @@ function rlabel(root,x,best){
 function span(p){if(p.l)return p.lp?'possibly living':'living';if(!p.b&&!p.d)return '';return (p.b||'?')+'\u2013'+(p.d||'?')}
 function plain(n){return n.replace(/\s*\(born[^)]*\)/,'')}
 var ZR=window.TREE_ROOT,ZM=null;
+
+// A recorded cousin is a direct association only. Never invent a parent or a common ancestor.
+var ratings=window.LINK_RATINGS||{};
+function rating(x,y){return ratings[[x,y].sort().join('-')]||'unrated'}
+var ranks={confirmed:4,probable:3,unrated:2,lead:1,disputed:0};
+var labels={confirmed:'Confirmed',probable:'Probable',unrated:'Unrated',lead:'Lead only',disputed:'Disputed'};
+function neighbours(id){
+  var p=D[id],out=[];
+  function add(to,role){if(to&&D[to])out.push({id:to,role:role,grade:rating(id,to)})}
+  add(p.f,'Father');add(p.m,'Mother');
+  p.c.forEach(function(k){add(k,'Child')});
+  p.sp.forEach(function(k){add(k,'Partner')});
+  Object.keys(p.related||{}).forEach(function(k){var role=p.related[k];add(k,role.charAt(0).toUpperCase()+role.slice(1))});
+  return out;
+}
+// Follow the shortest recorded connection, favouring the stronger chain on ties.
+// Do not detour through a spouse to conceal a disputed parent.
+function paths(start){
+  var seen={},front=[start];
+  seen[start]={steps:[],strength:4,score:0};
+  while(front.length){
+    var next=[];
+    front.forEach(function(id){
+      var prev=seen[id];
+      neighbours(id).forEach(function(edge){
+        var rank=ranks[edge.grade],strength=Math.min(rank,prev.strength),score=prev.score+rank;
+        var old=seen[edge.id];
+        if(old&&(old.steps.length<=prev.steps.length||old.strength>strength||
+          (old.strength===strength&&old.score>=score)))return;
+        if(!old)next.push(edge.id);
+        seen[edge.id]={steps:prev.steps.concat([edge]),strength:strength,score:score};
+      });
+    });
+    front=next;
+  }
+  return seen;
+}
+var routes=ZR&&D[ZR]?paths(ZR):{};
+function profile(id){var v=D[id];return '<a href="people/'+id+'.html">'+esc(v.n)+'</a>'+(!v.l&&span(v)?' <small>('+span(v)+')</small>':'')}
+function gradeBadge(grade){
+  return '<span class="badge c-'+(ranks[grade]>=3?grade:'lead')+'">'+labels[grade]+'</span>';
+}
+function supported(){
+  var rows=[];
+  Object.keys(D).sort().forEach(function(id){
+    neighbours(id).forEach(function(e){
+      if((D[id].related&&D[id].related[e.id]&&id>e.id)||e.role==='Child'||(e.role==='Partner'&&id>e.id)||ranks[e.grade]<3)return;
+      rows.push([id,D[id].n,e.role,e.id,D[e.id].n,labels[e.grade],
+        new URL('people/'+id+'.html',location.href).href,new URL('people/'+e.id+'.html',location.href).href]);
+    });
+  });
+  return rows;
+}
+var linkRows=supported();
+function downloadLinks(){
+  var rows=[['ID','Name','Relative is their','Relative ID','Relative name','Confidence','Profile','Relative profile']].concat(linkRows);
+  var csv=rows.map(function(row){return row.map(function(x){
+    return '"'+String(x).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
+  }).join(',')}).join('\r\n');
+  var url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  var a=document.createElement('a');a.href=url;a.download='family-links.csv';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500);
+}
+function connection(id){
+  var path=routes[id],me=D[id],atRoot=id===ZR;
+  var html='<details class="kinpath"'+(location.hash.indexOf('path=1')!==-1?' open':'')+'><summary>';
+  if(atRoot)html+='Family links &amp; research data';
+  else if(!path)html+='No family connection recorded to Zac';
+  else html+='Connection to Zac · '+path.steps.length+' link'+(path.steps.length===1?'':'s')+
+    (path.strength<3?' · Needs review':'');
+  html+='</summary>';
+  if(!atRoot&&path){
+    html+='<p>Start with '+profile(ZR)+'. Each relationship refers to the person immediately above it.</p><ol>';
+    path.steps.forEach(function(edge){
+      html+='<li><span class="kinrole">'+edge.role+'</span> '+profile(edge.id)+' '+gradeBadge(edge.grade)+'</li>';
+    });
+    html+='</ol>';
+  }
+  if(!path&&me.outside)html+='<p>Kept for comparison. <a href="evidence.html#long-buller">Why the two Mary Bullers differ</a>.</p>';else if(!path&&/ruled out/i.test(me.n))html+='<p>This match was ruled out and stays separate from the family.</p>';
+  html+='<p>Ratings apply to individual links. Open either profile to see the evidence. Unrated links have no assigned confidence.</p>'+
+    '<button class="btn no-print" type="button" id="kinexport">Download '+linkRows.length+' supported links (CSV)</button>'+
+    '<p class="muted small">Whole tree · confirmed and probable pairs only. The file includes names and profile links, so keep it private.</p></details>';
+  return html;
+}
+
 function go(id,reach){
   var params=new URLSearchParams(location.hash.slice(1));
   params.set('id',id);params.set('mode','fam');params.set('reach',reach);
@@ -50,7 +135,8 @@ window.renderFamily=function(box,S,reach){
   function tags(x){
     var t=[];if(x===S)t.push('<span class="tag me">selected</span>');
     else{var l=rlabel(S,x,best);if(l)t.push('<span class="tag">'+esc(l)+'</span>')}
-    var z=zlab(x);if(z)t.push('<span class="tag z">'+esc(z)+'</span>');if(D[x].pp)t.push('<span class="tag hy">possible parentage</span>');if(D[x].hy)t.push('<span class="tag hy">possible ancestor</span>');
+    var z=zlab(x);if(z)t.push('<span class="tag z">'+esc(z)+'</span>');if(D[x].pp)t.push('<span class="tag hy">'+(parents(x).every(function(p){return rating(x,p)==='probable'})?'probable':'possible')+' parentage</span>');
+    if(D[x].fatherDisputed)t.push('<span class="tag hy">father disputed</span>');if(D[x].hy)t.push('<span class="tag hy">possible ancestor</span>');
     return t.join('')}
   function partners(x){var p=D[x].sp.filter(function(s){return D[s]});if(!p.length)return '';
     return '<div class="fpart">with '+p.map(function(s){return '<a href="people/'+s+'.html">'+esc(plain(D[s].n))+'</a>'}).join(', ')+'</div>'}
@@ -73,6 +159,18 @@ window.renderFamily=function(box,S,reach){
   h.push('<div class="fhead">'+card(S,true)+'</div>');
   h.push('<div class="seg reachseg no-print" id="reachseg" role="group" aria-label="How far to look"><span class="seglab">Reach</span>'+
     [[2,'Close'],[3,'Wider'],[4,'Widest']].map(function(r){return '<button type="button" data-r="'+r[0]+'"'+(r[0]===reach?' class="on"':'')+'>'+r[1]+'</button>'}).join('')+'</div>');
+  h.push(connection(S));
+  var related=Object.keys(me.related||{}).filter(function(k){return D[k]});
+  var coparents=[];
+  me.c.forEach(function(c){parents(c).forEach(function(id){
+    if(id!==S&&me.sp.indexOf(id)<0&&coparents.indexOf(id)<0)coparents.push(id);
+  })});
+  if(coparents.length)h.push('<section class="fsec"><h2>Shared children</h2>'+coparents.map(function(id){
+    return '<p>With '+profile(id)+' · '+me.c.filter(function(c){return parents(c).indexOf(id)>=0}).map(profile).join(', ')+'</p>';
+  }).join('')+'</section>');
+  if(related.length)h.push('<section class="fsec"><h2>Other family links</h2>'+related.map(function(k){
+    return '<p>'+esc(me.related[k].charAt(0).toUpperCase()+me.related[k].slice(1))+' · '+profile(k)+' '+gradeBadge(rating(S,k))+'</p>';
+  }).join('')+'</section>');
   // ancestors
   var ancs=Object.keys(R.anc).filter(function(a){return a!==S&&R.anc[a][0]<=reach}).sort(function(a,b){return R.anc[a][0]-R.anc[b][0]});
   var first=esc(plain(me.n).split(' ')[0]);
@@ -110,6 +208,8 @@ window.renderFamily=function(box,S,reach){
   var ch=me.c.filter(function(c){return D[c]});
   if(ch.length)h.push('<section class="fsec"><h2>Children &amp; descendants</h2><ul class="fkids flat">'+ch.map(function(x){return '<li>'+branch(x,1)+'</li>'}).join('')+'</ul></section>');
   box.innerHTML=h.join('');
+  var download=box.querySelector('#kinexport');
+  if(download)download.addEventListener('click',downloadLinks);
   [].forEach.call(box.querySelectorAll('.fgo'),function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(b.getAttribute('data-id'),reach)})});
   [].forEach.call(box.querySelectorAll('#reachseg button'),function(b){b.addEventListener('click',function(){go(S,parseInt(b.getAttribute('data-r'),10))})});
 };

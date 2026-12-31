@@ -68,6 +68,18 @@ window.addEventListener('afterprint',function(){document.querySelectorAll('detai
 // on wide screens keep every section open
 if(window.matchMedia&&matchMedia('(min-width:981px)').matches)document.querySelectorAll('details.fold').forEach(function(d){d.open=true});
 
+// Open the recorded route without changing the default family view.
+var actions=document.querySelector('article.person .actions');
+if(actions){
+  var family=actions.querySelector('a[href*="mode=fam"]');
+  if(family){
+    var trail=family.cloneNode(false);
+    trail.href=family.href+'&path=1';
+    trail.textContent=family.href.indexOf('id=P0001&')!==-1?'Family links':'Connection to Zac';
+    family.insertAdjacentElement('afterend',trail);
+  }
+}
+
 // ---- offline: register the service worker (needs https or localhost) ----
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',function(){navigator.serviceWorker.register(root+'sw.js').catch(function(){})});
