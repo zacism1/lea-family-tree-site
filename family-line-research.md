@@ -2,6 +2,44 @@
 
 Updated 22 December 2026. [Passenger images and linked profiles](https://zacism1.github.io/lea-family-tree-site/evidence.html).
 
+## Leonard George Eeles and his six probable siblings
+
+[Leonard George Eeles](people/P0009.html) was born on 30 July 1898 in Shirehampton. He appears to have had one older brother, four younger sisters and one younger brother. His son [Leonard George Eeles](people/P0007.html) was born in Western Australia in 1923.
+
+[George Eeles](people/P0012.html) and [Agnes Ada Eeles (born Gifford)](people/P0013.html) married in the Frome district in the September quarter of 1896 (5c/759). Leonard’s Western Australian death registration names George as his father. Seven Eeles births appear in Barton Regis and Bristol in 1896–1915. Each matches a child on [Agnes Ada Gifford’s family tree](https://ancestors.familysearch.org/en/L83N-VL8). These early FreeBMD entries omit the parents. The family links remain probable pending a household return or birth records naming the parents. No further Eeles births with mother’s surname Gifford appeared in the national index from the September quarter of 1911 through 1925.
+
+Mar, Jun, Sep and Dec identify the quarter of registration. Each district is followed by the volume and page. Five death entries give a full birth date, which helps identify the sisters under their married names.
+
+- [Stanley Gifford Eeles](people/P0014.html) · 10 July 1897 Birth registration · Sep 1897 · Barton Regis 6a/47. Marriage to [Nellie Jane Eeles (born Rowden)](people/P0338.html) (Sep 1921 · Blean 2a/2487). Death registration · Dec 1969 · Surrey South Western 5g/1476. Stanley carried his mother’s surname, Gifford, as his middle name. FamilySearch lists a 1901 census entry for Stanley G Eeles in George’s household. It gives Avonmouth as Stanley’s birthplace. Stanley G Eeles appears with Rowden. The reverse entry for Nellie J Rowden spells the spouse’s surname Elles. Both entries share the same reference.
+
+- [Leonard George Eeles](people/P0009.html) · 30 July 1898 Birth registration · Sep 1898 · Barton Regis 6a/171. Married [May Florence Eeles (born Head)](people/P0010.html) (Mar 1922 · Greenwich 1d/1281). His [Australian Army record W72979](https://nominal-rolls.dva.gov.au/veteran?id=822313&c=WW2) gives his birth date and birthplace. He died on 5 November 1966 in Kalgoorlie.
+
+- [Cicely Agnes Eeles](people/P0015.html) · 28 May 1900 Birth registration · Sep 1900 · Barton Regis 6a/235. Death registration · 1985 · Surrey South Western 17/1410. Cicely’s death index entry gives 28 May 1900. The birth was registered in the following quarter. The dates are compatible. Her death was indexed as Eeles.
+
+- [Dora Florence Evans (born Eeles)](people/P0016.html) · 8 April 1902 Birth registration · Jun 1902 · Barton Regis 6a/249. Marriage to [George Evans](people/P0339.html) (Sep 1922 · Sheppey 2a/2655). Death registration · Sep 1982 · Chichester 18/1492. Dora’s birth is indexed under Eeles. Evans was her married name. Chichester is the death registration district. The reported death on 15 August in Surrey still needs a certificate. The two entries pair Dora F Eeles with George Evans.
+
+- [Kathleen Ada Lampard (born Eeles)](people/P0017.html) · 22 September 1905 Birth registration · Dec 1905 · Bristol 6a/145. Marriage to [Harry E Lampard](people/P0340.html) (Sep 1936 · Surrey South Western 2a/1484). Death registration · Mar 1981 · Surrey North Western 17/899. Kathleen’s September birthday falls just before the quarter in which her birth was registered. The death entry under Lampard ties the two names together. The two entries pair Kathleen A Eeles with Harry E Lampard.
+
+- [Robert Alfred Eeles](people/P0018.html) · 1907, possibly 7 April Birth registration · Jun 1907 · Bristol 6a/167. The Bristol birth entry supports 1907. FamilySearch and WikiTree give 7 April. FamilySearch suggests he died in 1981, but the England and Wales death index search did not verify it. The Robert Alfred Eeles who died in Worthing in 1969 (5h/2154) was born on 4 October 1893. A Robert A Eeles married Sara van den Heuvel, also indexed as Sadie Heuvel, in Hampstead in the September quarter of 1951 (5c/2125). A [compiled Ancestry profile](https://www.ancestry.it/genealogy/records/sadie-van-den-heuvel-24-f6ydpx) gives her husband’s middle name as Alfred. The marriage index does not distinguish the two men of that name. The groom’s age and father on the certificate could settle this.
+
+- [Marjorie Emma Wilsher (born Eeles)](people/P0019.html) · 2 April 1910 Birth registration · Jun 1910 · Bristol 6a/117. Marriage to [Clifford Wilsher](people/P0341.html) (Jun 1931 · Romford 4a/1242). Death registration · 1984 · Cambridge 9/615. Her death entry records 2 April 1910, matching the Bristol birth quarter. This resolves the earlier 1911 date in the tree. Clifford Wilsher and Marjorie E Eeles appear on the same page with reciprocal surnames.
+
+### Was Emily Agnes a seventh sibling?
+
+FamilySearch lists Emily Agnes Eeles (LBMM-XWQ), born about 1901, as another daughter. A search found no matching birth under Eeles in England and Wales in 1895–1915. The 1901 census could have recorded the infant Cicely Agnes under a different reading of her name. A separate daughter is also possible. The best check is the original 1911 household schedule, which asks how many children were born alive, survived and died. Compare those totals and names with the 1901 image and the [GRO historical birth index](https://www.gro.gov.uk/gro/content/certificates/) under Gifford.
+
+Check the records · [FreeBMD birth search](https://www.freebmd.org.uk/cgi/search.pl?type=Births&surname=Eeles&start=1896&end=1915&given=&districtid=709&districtid=798) (select Find) · [marriages](https://www.freebmd.org.uk/cgi/search.pl?type=Marriages&surname=Eeles&start=1921&end=1936&given=) · [death index](https://www.freebmd.org.uk/cgi/search.pl) · [Leonard’s FamilySearch profile](https://ancestors.familysearch.org/en/LBMM-V95) · [Stanley’s FamilySearch profile](https://ancestors.familysearch.org/en/GDXZ-5PP). FamilySearch profiles are compiled trees. The original census schedules for this household have yet to be checked.
+
+### Possible family links from later registrations
+
+**Stanley Gifford Eeles** · Nellie Jane Rowden’s birth was registered in Blean in the September quarter of 1897 (2a/878). Nellie J Eeles, aged 33, died in the June quarter of 1931 in Romford (4a/374). Both identifications are probable. Two Eeles births in Woolwich give Rowden as the mother’s surname, Derrick G W in the March quarter of 1923 (1d/1986) and John S in the June quarter of 1925 (1d/1786). The index omits the father’s name.
+
+**Dora Florence Evans (born Eeles)** · An Evans birth in Sheppey in the September quarter of 1923 gives Eeles as the mother’s surname (2a/1747). This is a possible child. The index alone cannot identify the father.
+
+**Kathleen Ada Lampard (born Eeles)** · Harry Ewart Lampard is a possible match. His birth was registered in Guildford in the September quarter of 1889 (2a/76). A Surrey South Western death entry in the September quarter of 1977 (17/1329) gives 7 July 1889 as his birth date. A Royal Engineers medal card names a sapper of that name, number 253797. We need a record linking Kathleen to Harry’s full name before assigning either record to her husband.
+
+**Marjorie Emma Wilsher (born Eeles)** · A Clifford Wilsher born on 30 December 1899 died in the Cambridge district in the December quarter of 1981 (9/710). His birth fits the March quarter of 1900 in Mutford (4a/1111). Five Wilsher births with mother’s surname Eeles appear in Mutford, Romford and Surrey from 1931 to 1943 (4a/1627, 4a/624, 4a/815, 2a/829 and 2a/430). These are leads for this couple.
+
 ## Descendants of Ada’s siblings
 
 The records name 13 nieces and nephews of Ada Elizabeth Lea across five families. One of them, Jim, has a probable full name. The next generation includes a great-niece, Heather Jean, and a great-nephew, Jeffrey Wayne. [Read the notices and registration references](evidence.html#lambe-descendants).
